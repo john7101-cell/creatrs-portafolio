@@ -1,0 +1,52 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Asistente de Clínica Veterinaria Pet Services · demo</title>
+<meta property="og:title" content="Clínica Veterinaria Pet Services · su asistente que responde al instante">
+<meta property="og:description" content="Demo preparada por Creatrs: así atendería su asistente con IA a un cliente por WhatsApp.">
+<meta property="og:url" content="https://john7101-cell.github.io/creatrs-portafolio/muestras/pet-services-panama/asistente/">
+<style>
+:root{--ink:#1b2350;--acc:#2f45b0;--acc2:#6f82e0;--bg:#efeae2;--me:#d9fdd3;--yo:#fff}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0e1626;color:#111;min-height:100vh;
+display:flex;align-items:center;justify-content:center;padding:16px}
+.tel{width:100%;max-width:400px;height:min(820px,calc(100vh - 32px));background:var(--bg);border-radius:28px;overflow:hidden;
+display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+header{background:var(--ink);color:#fff;display:flex;gap:10px;align-items:center;padding:14px 16px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-weight:700}
+header b{display:block;font-size:16px} header small{opacity:.8}
+.chat{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+.aviso{align-self:center;background:#fff6c8;color:#5b4b00;font-size:12px;padding:6px 10px;border-radius:8px;text-align:center;max-width:90%}
+.m{max-width:82%;padding:7px 10px 4px;border-radius:10px;box-shadow:0 1px 1px rgba(0,0,0,.12);opacity:0;transform:translateY(6px);
+transition:.35s}
+.m.on{opacity:1;transform:none}
+.m p{white-space:pre-wrap} .m span{display:block;text-align:right;font-size:11px;color:#667}
+.cliente{align-self:flex-end;background:var(--me)} .asistente{align-self:flex-start;background:var(--yo)}
+.esc{align-self:flex-start;background:#fff;border-radius:10px;padding:10px 14px;display:none}
+.esc i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#999;animation:b 1s infinite}
+.esc i:nth-child(2){animation-delay:.15s} .esc i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-4px)}}
+footer{background:#fff;padding:10px 14px;font-size:12px;color:#556;text-align:center}
+footer a{color:var(--acc);font-weight:600}
+</style></head><body>
+<div class="tel">
+<header><div class="av">CV</div><div><b>Clínica Veterinaria Pet Services</b><small>Asistente virtual · en línea</small></div></header>
+<div class="chat" id="chat">
+<div class="aviso">Demo de su asistente con IA, preparada por Creatrs para Clínica Veterinaria Pet Services. Se entrena con su información real.</div>
+<div class="m cliente" data-i="0"><p>Buenas, a mi perrita le recomendaron una cirugía y quiero una valoración.</p><span>9:12</span></div>
+<div class="m asistente" data-i="1"><p>Hola, con gusto le ayudamos en Pet Services. ¿Qué cirugía le recomendaron y qué edad tiene su perrita?</p><span>9:13</span></div>
+<div class="m cliente" data-i="2"><p>Esterilización, tiene dos años. ¿Cuánto vale?</p><span>9:14</span></div>
+<div class="m asistente" data-i="3"><p>El valor lo confirma el equipo después de valorarla. ¿Qué día y jornada le queda bien traerla?</p><span>9:15</span></div>
+<div class="m cliente" data-i="4"><p>El jueves en la mañana.</p><span>9:16</span></div>
+<div class="m asistente" data-i="5"><p>Listo. Le paso su solicitud al equipo para que le confirme la hora por este chat. Si tiene exámenes recientes, tráigalos ese día. ¡Gracias!</p><span>9:17</span></div>
+<div class="esc" id="esc"><i></i><i></i><i></i></div>
+</div>
+<footer>Responde a cualquier hora y le pasa a su equipo solo los clientes listos para agendar.<br>
+<a href="../">Ver también la página web de Clínica Veterinaria Pet Services →</a></footer>
+</div>
+<script>
+const ms=[...document.querySelectorAll('.m')],esc=document.getElementById('esc'),chat=document.getElementById('chat');
+let k=0;function paso(){if(k>=ms.length)return;const m=ms[k],bot=m.classList.contains('asistente');
+if(bot){chat.insertBefore(esc,m);esc.style.display='block';chat.scrollTop=chat.scrollHeight;}
+setTimeout(()=>{esc.style.display='none';m.classList.add('on');chat.scrollTop=chat.scrollHeight;k++;setTimeout(paso,900);},bot?1400:500);}
+setTimeout(paso,600);
+</script></body></html>
