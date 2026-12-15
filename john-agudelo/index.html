@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>John Agudelo · Portafolio de IA</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://john7101-cell.github.io/creatrs-portafolio/john-agudelo/">
+<meta property="og:title" content="John Agudelo · Portafolio de IA">
+<meta property="og:description" content="Contenido para redes, chatbots de WhatsApp y estrategia con inteligencia artificial.">
+<meta property="og:image" content="https://john7101-cell.github.io/creatrs-portafolio/john-agudelo/vista-previa.jpg">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap');
+
+  :root {
+    --bg: #0f0f13;
+    --surface: #18181f;
+    --surface2: #22222c;
+    --border: #2e2e3a;
+    --accent: #6c63ff;
+    --accent2: #00d4aa;
+    --text: #f0f0f5;
+    --muted: #8888a0;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 10;
+  }
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    letter-spacing: -.3px;
+    color: var(--text);
+  }
+  .logo span { color: var(--accent); }
+  .nav-cta {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 9px 20px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 64px 24px 48px;
+    max-width: 560px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(108,99,255,.15);
+    border: 1px solid rgba(108,99,255,.3);
+    color: #a89fff;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    letter-spacing: .3px;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(30px, 8vw, 46px);
+    line-height: 1.15;
+    margin-bottom: 16px;
+    letter-spacing: -.5px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent2);
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 400px;
+    margin: 0 auto 28px;
+  }
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  /* STATS */
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin: 0 0 48px;
+  }
+  .stat {
+    flex: 1;
+    text-align: center;
+    padding: 24px 16px;
+    border-right: 1px solid var(--border);
+    max-width: 160px;
+  }
+  .stat:last-child { border-right: none; }
+  .stat-n {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--accent2);
+    display: block;
+    line-height: 1.1;
+  }
+  .stat-l { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  /* SECTION */
+  section { padding: 0 24px 56px; max-width: 600px; margin: 0 auto; }
+  .section-label {
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    margin-bottom: 24px;
+    line-height: 1.2;
+  }
+
+  /* CASES */
+  .cases { display: flex; flex-direction: column; gap: 16px; }
+  .case-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .case-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+  }
+  .case-card.green::before { background: var(--accent2); }
+  .case-card.amber::before { background: #f5a623; }
+  .case-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .case-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .case-card p { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 14px; }
+  .case-result {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .pill-purple { background: rgba(108,99,255,.15); color: #a89fff; }
+  .pill-green  { background: rgba(0,212,170,.12); color: #00d4aa; }
+  .pill-amber  { background: rgba(245,166,35,.12); color: #f5a623; }
+  .case-preview {
+    margin-top: 14px;
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.7;
+    border-left: 3px solid var(--accent);
+  }
+  .case-preview.green { border-left-color: var(--accent2); }
+  .case-preview.amber { border-left-color: #f5a623; }
+  .preview-label { font-size: 10px; color: var(--muted); margin-bottom: 6px; letter-spacing: .5px; }
+
+  /* SERVICES */
+  .services { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .svc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+  .svc-icon { font-size: 22px; margin-bottom: 10px; }
+  .svc h4 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .svc p { font-size: 12px; color: var(--muted); }
+  .svc-price {
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent2);
+  }
+
+  /* EXAMPLES */
+  .ex-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .ex-tab {
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    transition: all .2s;
+  }
+  .ex-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .ex-panel { display: none; }
+  .ex-panel.active { display: flex; flex-direction: column; gap: 14px; }
+  .ex-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .ex-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+  .ex-title { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .4px; }
+  .ex-copy {
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .ex-body { padding: 16px; font-size: 13px; line-height: 1.75; color: var(--text); white-space: pre-wrap; }
+  .ex-body.chat { padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .bubble { padding: 10px 14px; border-radius: 12px; font-size: 13px; line-height: 1.6; max-width: 85%; }
+  .bubble.bot { background: var(--surface2); border-bottom-left-radius: 3px; align-self: flex-start; }
+  .bubble.user { background: rgba(108,99,255,.2); border-bottom-right-radius: 3px; align-self: flex-end; text-align: right; }
+  .bubble-name { font-size: 10px; color: var(--muted); margin-bottom: 3px; }
+  .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 14px; }
+  .menu-item { background: var(--surface2); border-radius: 10px; padding: 12px; }
+  .menu-item-name { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+  .menu-item-desc { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+  .menu-item-price { font-size: 13px; color: var(--accent2); font-weight: 600; }
+  .ex-fb { padding: 16px; }
+  .fb-post { background: var(--surface2); border-radius: 12px; padding: 16px; font-size: 13px; line-height: 1.75; }
+  .fb-tags { color: var(--accent); font-size: 12px; margin-top: 10px; }
+  .ex-copied { font-size: 11px; color: var(--accent2); padding: 4px 16px; min-height: 20px; }
+
+  /* CONTACT */
+  .contact-box {
+    background: linear-gradient(135deg, rgba(108,99,255,.12), rgba(0,212,170,.08));
+    border: 1px solid rgba(108,99,255,.25);
+    border-radius: 18px;
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .contact-box h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+  .contact-box p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+  .nequi-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(108,99,255,.15);
+    border: 1px solid rgba(108,99,255,.2);
+    color: #a89fff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+  .whatsapp-btn {
+    display: inline-block;
+    background: #25D366;
+    color: #fff;
+    padding: 14px 32px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    font-family: inherit;
+  }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">IA<span>Pro</span></div>
+  <a href="https://wa.me/573237962885?text=Hola%20John,%20vi%20tu%20portafolio%20y%20quiero%20contratarte" class="nav-cta" style="text-decoration:none">Contrátame</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">✦ Especialista en Inteligencia Artificial</div>
+  <h1>Tu negocio merece trabajar con <em>IA</em></h1>
+  <p>Creo contenido, automatizo procesos y potencio negocios colombianos usando las herramientas de IA más avanzadas del mundo.</p>
+  <div class="hero-btns">
+    <a href="https://wa.me/573237962885?text=Hola%20John,%20quiero%20ver%20tus%20trabajos%20de%20IA" class="btn-primary" style="text-decoration:none">Ver mis trabajos</a>
+    <a href="https://wa.me/573237962885?text=Hola%20John,%20quiero%20cotizar%20un%20servicio%20de%20IA" class="btn-ghost" style="text-decoration:none">Cotizar ahora</a>
+  </div>
+</div>
+
+<!-- CASOS -->
+<section>
+  <div class="section-label">Portafolio</div>
+  <div class="section-title">Ejemplos de lo que hago</div>
+  <div class="cases">
+
+    <div class="case-card">
+      <div class="case-tag">Ejemplo 01 · Tienda de ropa</div>
+      <h3>30 posts para Instagram en 2 horas</h3>
+      <p>Una boutique necesitaba contenido para todo el mes. Usé IA para crear descripciones, copies y llamados a la acción adaptados a su público.</p>
+      <div class="case-result">
+        <span class="pill pill-purple">30 posts</span>
+        <span class="pill pill-green">Entrega: 2h</span>
+      </div>
+      <div class="case-preview">
+        <div class="preview-label">EJEMPLO DE POST GENERADO</div>
+        ✨ Esta temporada, viste tu confianza. Nuestra nueva colección llega con colores que hablan por ti — sin esfuerzo, con estilo. ¿Cuál es tu look favorito? 👇 Escríbenos y te asesoramos gratis.
+      </div>
+    </div>
+
+    <div class="case-card green">
+      <div class="case-tag">Ejemplo 02 · Restaurante local</div>
+      <h3>Chatbot de WhatsApp para pedidos automáticos</h3>
+      <p>Configuré un bot que responde preguntas frecuentes, muestra el menú y toma pedidos sin que el dueño tenga que estar pendiente del celular.</p>
+      <div class="case-result">
+        <span class="pill pill-green">Automatización 24/7</span>
+        <span class="pill pill-purple">0 ausencias</span>
+      </div>
+      <div class="case-preview green">
+        <div class="preview-label">FLUJO DEL BOT</div>
+        🤖 Hola, bienvenido a Sabor Casero 🍽️<br>
+        ¿Qué deseas hoy?<br>
+        1️⃣ Ver el menú<br>
+        2️⃣ Hacer un pedido<br>
+        3️⃣ Horarios y dirección
+      </div>
+    </div>
+
+    <div class="case-card amber">
+      <div class="case-tag">Ejemplo 03 · Profesional independiente</div>
+      <h3>Hoja de vida y carta de presentación que consigue entrevistas</h3>
+      <p>Reescribí el CV de un técnico en sistemas usando IA para destacar sus logros con lenguaje que los reclutadores buscan activamente.</p>
+      <div class="case-result">
+        <span class="pill pill-amber">CV optimizado</span>
+        <span class="pill pill-purple">ATS-friendly</span>
+      </div>
+      <div class="case-preview amber">
+        <div class="preview-label">FRAGMENTO DEL CV</div>
+        Técnico en soporte TI con 3 años de experiencia reduciendo tiempos de respuesta en un 40%. Especializado en diagnóstico remoto y gestión de incidencias bajo metodología ITIL.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EJEMPLOS REALES -->
+<section>
+  <div class="section-label">Muestras</div>
+  <div class="section-title">Así se ve mi trabajo</div>
+
+  <div class="ex-tabs">
+    <button class="ex-tab active" onclick="showTab('posts')">📱 Posts Instagram</button>
+    <button class="ex-tab" onclick="showTab('chatbot')">🤖 Chatbot WhatsApp</button>
+    <button class="ex-tab" onclick="showTab('menu')">🍽️ Menú Digital</button>
+    <button class="ex-tab" onclick="showTab('facebook')">📣 Publicidad Facebook</button>
+    <button class="ex-tab" onclick="showTab('mensaje')">💬 Mensajes WhatsApp</button>
+  </div>
+
+  <!-- POSTS -->
+  <div class="ex-panel active" id="tab-posts">
+    <div class="ex-item">
+      <div class="ex-header">
+        <span class="ex-title">POST 1 · PROMOCIÓN DE TEMPORADA</span>
+        <button class="ex-copy" onclick="copyEx('p1','cp1')">Copiar</button>
+      </div>
+      <div class="ex-body" id="p1">🔥 ¡LLEGA LA COLECCIÓN QUE ESTABAS ESPERANDO! 🔥
+
+Esta temporada te traemos piezas únicas que combinan estilo, comodidad y precio justo.
+
+✅ Tallas XS hasta XXL
+✅ Envíos a todo Colombia
+✅ Pago contra entrega disponible
+
+No te quedes sin la tuya. Las unidades son LIMITADAS 👀
+
+📩 Escríbenos por WhatsApp y te asesoramos sin costo.
+👇 Comenta "INFO" y te contactamos hoy mismo.
+
+#ModaColombia #RopaMujer #TiendaOnline #EmprendimientoCol</div>
+      <div class="ex-copied" id="cp1"></div>
+    </div>
+    <div class="ex-item">
+      <div class="ex-header">
+        <span class="ex-title">POST 2 · HISTORIA DE CLIENTE</span>
+        <button class="ex-copy" onclick="copyEx('p2','cp2')">Copiar</button>
+      </div>
+      <div class="ex-body" id="p2">💬 "No sabía que quedaría tan bien hasta que me lo puse."
+
+Eso nos dijo María cuando recibió su pedido la semana pasada. Y así nos encanta trabajar — haciendo que cada cliente se sienta especial ✨
+
+¿Tú ya tienes el tuyo? 🛍️
+
+📦 Pedidos por WhatsApp
+🚚 Envío rápido a tu puerta
+💳 Todos los medios de pago
+
+#Testimonios #ClientesFelices #ModaColombiana</div>
+      <div class="ex-copied" id="cp2"></div>
+    </div>
+    <div class="ex-item">
+      <div class="ex-header">
+        <span class="ex-title">POST 3 · INTERACCIÓN / ENGAGEMENT</span>
+        <button class="ex-copy" onclick="copyEx('p3','cp3')">Copiar</button>
+      </div>
+      <div class="ex-body" id="p3">👗 ¿Cómo prefieres usar tu outfit este finde?
+
+A) Casual y cómodo 😌
+B) Elegante y arreglado 💅
+C) Depende del plan 😂
+
+Comenta tu letra 👇 y te mostramos opciones perfectas para ti de nuestra nueva colección.
+
+¡Queremos conocer tu estilo! 🎨
+
+#MiEstilo #OutfitDelDia #ModaMujer #Colombia</div>
+      <div class="ex-copied" id="cp3"></div>
+    </div>
+  </div>
+
+  <!-- CHATBOT -->
+  <div class="ex-panel" id="tab-chatbot">
+    <div class="ex-item">
+      <div class="ex-header"><span class="ex-title">FLUJO COMPLETO · RESTAURANTE</span></div>
+      <div class="ex-body chat">
+        <div class="bubble bot"><div class="bubble-name">🤖 Bot Sabor Casero</div>¡Hola! Bienvenido a Sabor Casero 🍽️<br>Soy tu asistente virtual. ¿En qué te puedo ayudar?<br><br>1️⃣ Ver el menú del día<br>2️⃣ Hacer un pedido<br>3️⃣ Horarios y dirección<br>4️⃣ Hablar con una persona</div>
+        <div class="bubble user"><div class="bubble-name">Cliente</div>1</div>
+        <div class="bubble bot"><div class="bubble-name">🤖 Bot</div>📋 <b>Menú de hoy:</b><br><br>🍗 Bandeja Paisa<br>🥩 Churrasco + papas<br>🐟 Cazuela de mariscos<br>🥗 Ensalada especial<br><br>¿Qué te llama la atención? Escribe el nombre del plato para pedirlo 👇</div>
+        <div class="bubble user"><div class="bubble-name">Cliente</div>Bandeja Paisa</div>
+        <div class="bubble bot"><div class="bubble-name">🤖 Bot</div>¡Excelente elección! 🎉<br><br>🍗 Bandeja Paisa<br><br>¿Cuál es tu dirección de entrega? 📍</div>
+      </div>
+    </div>
+    <div class="ex-item">
+      <div class="ex-header"><span class="ex-title">FLUJO · TIENDA DE ROPA</span></div>
+      <div class="ex-body chat">
+        <div class="bubble bot"><div class="bubble-name">🤖 Bot StyleCo</div>👗 ¡Hola! Gracias por escribirnos.<br>¿Qué buscas hoy?<br><br>👗 Ropa mujer<br>👔 Ropa hombre<br>👶 Ropa niños<br>🔖 Ver ofertas del día</div>
+        <div class="bubble user"><div class="bubble-name">Cliente</div>Ofertas</div>
+        <div class="bubble bot"><div class="bubble-name">🤖 Bot</div>🔥 <b>Ofertas de hoy:</b><br><br>• Blusa floral<br>• Jean skinny<br>• Vestido casual<br><br>¿Te interesa alguna? Dime cuál y te envío fotos y tallas disponibles 📸</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENÚ -->
+  <div class="ex-panel" id="tab-menu">
+    <div class="ex-item">
+      <div class="ex-header"><span class="ex-title">MENÚ DIGITAL · RESTAURANTE CAMPESTRE</span></div>
+      <div style="padding:14px 14px 6px;font-size:11px;color:var(--muted);letter-spacing:.5px;">ENTRADAS</div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-name">🥗 Ensalada César</div>
+          <div class="menu-item-desc">Lechuga romana, crutones, parmesano y aderezo casero</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-name">🍲 Sopa del día</div>
+          <div class="menu-item-desc">Preparada con ingredientes frescos del mercado local</div>
+        </div>
+      </div>
+      <div style="padding:6px 14px;font-size:11px;color:var(--muted);letter-spacing:.5px;">PLATOS FUERTES</div>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <div class="menu-item-name">🍗 Bandeja Paisa</div>
+          <div class="menu-item-desc">Frijoles, chicharrón, carne molida, chorizo, huevo y arroz</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-name">🥩 Churrasco</div>
+          <div class="menu-item-desc">300gr de lomo fino a la plancha con papas y ensalada</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-name">🐟 Cazuela Marina</div>
+          <div class="menu-item-desc">Camarones, calamares y pescado en salsa de coco</div>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-name">🍝 Pasta Especial</div>
+          <div class="menu-item-desc">Pasta fresca con salsa de tomate casera y albahaca</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FACEBOOK ADS -->
+  <div class="ex-panel" id="tab-facebook">
+    <div class="ex-item">
+      <div class="ex-header">
+        <span class="ex-title">ANUNCIO · PELUQUERÍA</span>
+        <button class="ex-copy" onclick="copyEx('fb1','cfb1')">Copiar</button>
+      </div>
+      <div class="ex-fb">
+        <div class="fb-post" id="fb1">✂️ ¿Cuándo fue la última vez que te diste un mimo?
+
+En Estilo & Arte te transformamos con el corte que siempre quisiste — sin filas, sin esperas, con cita previa garantizada.
+
+💇‍♀️ Corte + Tinte
+💅 Manicure + Pedicure
+🌟 Tratamiento capilar
+
+📍 Medellín, Laureles
+📱 Agenda por WhatsApp — ¡cupos limitados esta semana!
+
+👉 Escríbenos AHORA y recibe un 10% de descuento en tu primera cita.</div>
+        <div class="ex-copied" id="cfb1"></div>
+      </div>
+    </div>
+    <div class="ex-item">
+      <div class="ex-header">
+        <span class="ex-title">ANUNCIO · GIMNASIO</span>
+        <button class="ex-copy" onclick="copyEx('fb2','cfb2')">Copiar</button>
+      </div>
+      <div class="ex-fb">
+        <div class="fb-post" id="fb2">💪 Enero ya pasó. ¿Sigues esperando el momento perfecto?
+
+El momento perfecto ES AHORA.
+
+En FitZone te damos todo lo que necesitas:
+🏋️ Equipos de última generación
+👨‍🏫 Entrenadores certificados
+🥗 Plan nutricional incluido
+⏰ Horarios flexibles de 5am a 10pm
+
+🎁 PROMO ESPECIAL: Inscríbete esta semana y empieza con tu valoración.
+
+📲 Escríbenos y empieza HOY.</div>
+        <div class="ex-copied" id="cfb2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENSAJES WHATSAPP -->
+  <div class="ex-panel" id="tab-mensaje">
+    <div class="ex-item">
+      <div class="ex-header">
+        <span class="ex-title">MENSAJE DE BIENVENIDA AUTOMÁTICO</span>
+        <button class="ex-copy" onclick="copyEx('wm1','cwm1')">Copiar</button>
+      </div>
+      <div class="ex-body" id="wm1">¡Hola! 👋 Gracias por comunicarte con nosotros.
+
+Somos *Sabor Casero* 🍽️ y estamos felices de atenderte.
+
+En breve uno de nuestros asesores te responderá. Mientras tanto puedes:
+
+📋 Ver nuestro menú completo: [enlace]
+⏰ Nuestro horario: Lun-Dom 11am - 9pm
+📍 Encuéntranos en: Calle 45 #23-10, Bogotá
+
+¡Gracias por preferirnos! 😊</div>
+      <div class="ex-copied" id="cwm1"></div>
+    </div>
+    <div class="ex-item">
+      <div class="ex-header">
+        <span class="ex-title">MENSAJE PROMOCIONAL PARA GRUPO</span>
+        <button class="ex-copy" onclick="copyEx('wm2','cwm2')">Copiar</button>
+      </div>
+      <div class="ex-body" id="wm2">🔥 *¡OFERTA EXCLUSIVA SOLO HOY!* 🔥
+
+Queridos clientes, hoy tenemos algo especial para ustedes 👇
+
+🍗 Bandeja Paisa completa
++ Jugo natural
++ Postre del día
+
+⏳ Válido únicamente HOY de 12pm a 3pm
+📍 Solo en local o domicilio (Bogotá norte)
+
+Responde *"QUIERO"* y te apartas el tuyo 🙌</div>
+      <div class="ex-copied" id="cwm2"></div>
+    </div>
+    <div class="ex-item">
+      <div class="ex-header">
+        <span class="ex-title">MENSAJE DE COBRO / RECORDATORIO</span>
+        <button class="ex-copy" onclick="copyEx('wm3','cwm3')">Copiar</button>
+      </div>
+      <div class="ex-body" id="wm3">Hola [Nombre] 👋
+
+Te escribimos del equipo de *StyleCo* para recordarte amablemente que tienes un saldo pendiente de tu pedido del [fecha].
+
+Puedes realizar tu pago por:
+🏦 Transferencia bancaria (te enviamos los datos)
+
+Una vez realices el pago, envíanos el comprobante y procesamos tu pedido de inmediato 🚀
+
+¡Gracias por tu confianza! 😊</div>
+      <div class="ex-copied" id="cwm3"></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- SERVICIOS -->
+<section>
+  <div class="section-label">Servicios</div>
+  <div class="section-title">¿Qué puedo hacer por ti?</div>
+  <div class="services">
+    <div class="svc">
+      <div class="svc-icon">📱</div>
+      <h4>Contenido para redes</h4>
+      <p>Posts, reels, copies y estrategia para Instagram y Facebook.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-icon">🤖</div>
+      <h4>Chatbots WhatsApp</h4>
+      <p>Automatiza respuestas y atención al cliente las 24 horas.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-icon">📄</div>
+      <h4>CV y propuestas</h4>
+      <p>Documentos profesionales que abren puertas y cierran negocios.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-icon">🎯</div>
+      <h4>Estrategia de contenido</h4>
+      <p>Plan mensual de publicaciones alineado a tus objetivos de venta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section>
+  <div class="contact-box">
+    <h2>¿Listo para empezar?</h2>
+    <p>Cuéntame qué necesita tu negocio y lo vemos juntos.</p>
+    <a href="https://wa.me/573237962885?text=Hola%20John,%20vi%20tu%20portafolio%20y%20quiero%20información%20sobre%20tus%20servicios%20de%20IA" class="whatsapp-btn">
+      💬 Escríbeme por WhatsApp
+    </a>
+  </div>
+</section>
+
+<footer>
+  Servicios de Inteligencia Artificial · Colombia
+</footer>
+
+<script>
+function showTab(name) {
+  document.querySelectorAll('.ex-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.ex-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+function copyEx(srcId, fbId) {
+  const text = document.getElementById(srcId).innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const fb = document.getElementById(fbId);
+    fb.textContent = '✓ ¡Copiado!';
+    setTimeout(() => fb.textContent = '', 2500);
+  });
+}
+</script>
+</body>
+</html>
