@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nicolás Rojas Odontología Integral · Medellín y Bogotá</title>
+<meta name="description" content="Odontología integral y microdiseño de sonrisa en el C. C. Camino Real (Medellín) y en Centro Country (Bogotá). Agenda tu valoración por WhatsApp.">
+<meta property="og:title" content="Nicolás Rojas Odontología Integral · su página web">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@200;300;400;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--vino:#972c36;--vino-o:#6f1f28;--cafe:#322219;--rosa:#ddcfcc;--crema:#faf6f4;--linea:#e7dcd9;--wa:#1fa855}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Lora,Georgia,serif;color:var(--cafe);background:var(--crema);line-height:1.65;font-size:17px}
+h1,h2,h3,.sans{font-family:"Josefin Sans",system-ui,sans-serif}
+a{color:inherit}
+.w{max-width:1120px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+header{position:sticky;top:0;z-index:20;background:rgba(250,246,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marca svg{width:44px;height:44px}
+.marca b{display:block;font-family:"Josefin Sans";font-weight:400;letter-spacing:.32em;font-size:13px;text-transform:uppercase}
+.marca small{display:block;font-family:"Josefin Sans";letter-spacing:.28em;font-size:9px;text-transform:uppercase;opacity:.7}
+.nav nav{display:flex;gap:26px;font-family:"Josefin Sans";font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.nav nav a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:"Josefin Sans";font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:14px;padding:15px 24px;border-radius:999px;text-decoration:none;border:1.5px solid var(--vino);transition:.25s}
+.btn.lleno{background:var(--vino);color:#fff}
+.btn.lleno:hover{background:var(--vino-o)}
+.btn.borde{color:var(--vino)}
+.btn.borde:hover{background:var(--vino);color:#fff}
+/* portada */
+.portada{padding:64px 0 40px;position:relative;overflow:hidden}
+.portada .w{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.eyebrow{font-family:"Josefin Sans";letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--vino)}
+h1{font-weight:200;font-size:clamp(40px,6vw,74px);line-height:1.02;margin:18px 0 22px;letter-spacing:-.01em}
+h1 em{font-family:Lora;font-style:italic;font-weight:400;color:var(--vino)}
+.lead{font-size:19px;max-width:30em;margin-bottom:30px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.collage{position:relative;height:520px}
+.foto{position:absolute;border-radius:220px 220px 18px 18px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(50,34,25,.45)}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.f1{width:62%;height:78%;right:0;top:0}
+.f2{width:44%;height:52%;left:0;bottom:0;border-radius:18px 18px 200px 200px}
+.antes{position:absolute;left:30%;top:14%;width:150px;height:150px;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 14px 30px -12px rgba(0,0,0,.4)}
+.antes img{width:100%;height:100%;object-fit:cover}
+.antes span{position:absolute;left:10px;top:8px;background:#fff;color:var(--vino);font-family:"Josefin Sans";font-weight:600;font-size:12px;letter-spacing:.15em;text-transform:uppercase;padding:3px 8px;border-radius:99px}
+/* sedes: elemento firma */
+.sedes{background:var(--vino);color:#fff;padding:80px 0;position:relative}
+.sedes h2{font-weight:200;font-size:clamp(30px,4vw,46px);text-align:center;margin-bottom:8px}
+.sedes p.sub{text-align:center;opacity:.85;margin-bottom:46px;font-style:italic}
+.ruta{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.ruta svg.linea{position:absolute;left:0;top:34px;width:100%;height:60px;pointer-events:none}
+.ciudad{position:relative;text-align:center;padding-top:90px}
+.ciudad .punto{position:absolute;left:50%;top:22px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#fff;box-shadow:0 0 0 8px rgba(255,255,255,.18)}
+.ciudad h3{font-weight:300;font-size:30px;letter-spacing:.12em;text-transform:uppercase}
+.ciudad .nuevo{display:inline-block;margin:6px 0 10px;font-family:"Josefin Sans";font-size:11px;letter-spacing:.22em;text-transform:uppercase;border:1px solid rgba(255,255,255,.6);border-radius:99px;padding:3px 10px}
+.ciudad address{font-style:normal;opacity:.9;line-height:1.5}
+/* historias */
+.historias{padding:90px 0}
+.historias .w{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.historias h2{font-weight:200;font-size:clamp(30px,4vw,48px);line-height:1.1;margin-bottom:18px}
+.historias blockquote{font-style:italic;font-size:22px;color:var(--vino);border-left:2px solid var(--vino);padding-left:20px;margin:22px 0}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.par figure{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:12px}
+.par img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block}
+.par figcaption{font-family:"Josefin Sans";font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-top:10px;text-align:center}
+.nota{font-size:13px;opacity:.65;margin-top:14px}
+/* tratamientos */
+.trat{padding:20px 0 90px}
+.trat h2{font-weight:200;font-size:clamp(30px,4vw,46px);margin-bottom:34px}
+.lista{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--cafe)}
+.item{padding:26px 22px 30px 0;border-bottom:1px solid var(--linea)}
+.item:not(:nth-child(3n)){border-right:1px solid var(--linea);margin-right:0}
+.item:nth-child(3n+2),.item:nth-child(3n){padding-left:22px}
+.item .n{font-family:"Josefin Sans";font-weight:200;font-size:34px;color:var(--vino);line-height:1}
+.item h3{font-weight:400;font-size:21px;margin:10px 0 6px;letter-spacing:.02em}
+.item p{font-size:15.5px;opacity:.85}
+/* asistente */
+.asis{background:#fff;padding:90px 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.asis .w{display:grid;grid-template-columns:1fr 360px;gap:60px;align-items:center}
+.asis h2{font-weight:200;font-size:clamp(30px,4vw,46px);line-height:1.1;margin:12px 0 18px}
+.asis ul{list-style:none;margin:20px 0 28px}
+.asis li{padding:10px 0 10px 30px;position:relative;border-bottom:1px dashed var(--linea)}
+.asis li:before{content:"";position:absolute;left:0;top:19px;width:16px;height:1.5px;background:var(--vino)}
+.tel{background:var(--cafe);border-radius:38px;padding:14px;box-shadow:0 40px 70px -35px rgba(50,34,25,.6)}
+.pant{background:#efe7e4;border-radius:28px;overflow:hidden;height:540px;display:flex;flex-direction:column}
+.barra{background:var(--vino);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;font-family:"Josefin Sans";font-size:14px}
+.barra i{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.barra i svg{width:24px;height:24px}
+.barra small{display:block;font-size:11px;opacity:.8}
+.chat{flex:1;overflow-y:auto;scroll-behavior:smooth;scrollbar-width:none;padding:16px 12px;display:flex;flex-direction:column;gap:8px;font-family:system-ui,sans-serif;font-size:14px;line-height:1.4}
+.b{max-width:82%;padding:9px 12px;border-radius:14px;opacity:0;transform:translateY(8px);transition:.4s}
+.b.ver{opacity:1;transform:none}
+.b.yo{align-self:flex-end;background:#dcf8c6;border-bottom-right-radius:4px}
+.b.bot{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
+.b time{display:block;font-size:10.5px;opacity:.55;text-align:right;margin-top:2px}
+.hora{align-self:center;font-size:11px;background:#fff;border-radius:8px;padding:3px 10px;opacity:.8}
+/* cierre */
+.cierre{padding:90px 0;text-align:center}
+.cierre h2{font-weight:200;font-size:clamp(32px,5vw,58px);line-height:1.05;margin-bottom:20px}
+.cierre h2 em{font-family:Lora;font-style:italic;color:var(--vino)}
+footer{background:var(--cafe);color:#e9dfdc;padding:40px 0 30px;font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+.creatrs{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.15);font-size:12.5px;opacity:.75;width:100%}
+.flot{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(0,0,0,.4)}
+.flot svg{width:30px;height:30px;fill:#fff}
+.mono path,.mono line{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
+@media (max-width:900px){
+ .portada .w,.historias .w,.asis .w{grid-template-columns:1fr}
+ .collage{height:420px}
+ .nav nav{display:none}
+ .lista{grid-template-columns:1fr}
+ .item{border-right:0!important;padding-left:0!important}
+ .tel{max-width:360px;margin:0 auto}
+}
+@media (max-width:560px){.ruta{grid-template-columns:1fr;gap:10px}.ruta svg.linea{display:none}.collage{height:360px}.antes{width:110px;height:110px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.chat>*{flex:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="nr" viewBox="0 0 60 60"><g class="mono">
+  <path d="M12 50V16l18 34V16"/><path d="M30 16h9a8 8 0 0 1 0 16h-9"/><path d="M38 32l12 18"/>
+  <path d="M20 9c1-3 4-3 5 0M26 9c1-3 4-3 5 0M32 9c1-3 4-3 5 0" />
+ </g></symbol>
+ <symbol id="wa" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.6 3.6 0 0 0-1.1 2.6 6.2 6.2 0 0 0 1.3 3.3 14.2 14.2 0 0 0 5.4 4.8c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></symbol>
+</svg>
+
+<header><div class="w nav">
+ <a class="marca" href="#"><svg style="color:var(--cafe)"><use href="#nr"/></svg><span><b>Nicolás Rojas</b><small>Odontología integral</small></span></a>
+ <nav><a href="#sedes">Sedes</a><a href="#historias">Historias</a><a href="#tratamientos">Tratamientos</a><a href="#asistente">Agenda</a></nav>
+ <a class="btn lleno" href="https://wa.me/573235583126?text=Hola%2C%20quiero%20agendar%20mi%20valoraci%C3%B3n">Agendar</a>
+</div></header>
+
+<section class="portada"><div class="w">
+ <div>
+  <span class="eyebrow">Centro Odontológico NR · Medellín y Bogotá</span>
+  <h1>Detrás de cada <em>antes y después</em> hay una historia.</h1>
+  <p class="lead">Odontología integral y microdiseño de sonrisa en el C. C. Camino Real, y ahora también en Centro Country, Bogotá. Escríbenos, cuéntanos tu caso y agenda tu valoración.</p>
+  <div class="acciones">
+   <a class="btn lleno" href="https://wa.me/573235583126?text=Hola%2C%20quiero%20agendar%20mi%20valoraci%C3%B3n">Agendar por WhatsApp</a>
+   <a class="btn borde" href="#sedes">Ver las dos sedes</a>
+  </div>
+ </div>
+ <div class="collage" aria-hidden="true">
+  <div class="foto f1"><img src="img/paciente-2.webp" alt=""></div>
+  <div class="foto f2"><img src="img/paciente-1.webp" alt=""></div>
+  <div class="antes"><img src="img/antes-1.webp" alt=""><span>Antes</span></div>
+ </div>
+</div></section>
+
+<section class="sedes" id="sedes"><div class="w">
+ <h2>Seguimos creciendo para cuidar de tu sonrisa</h2>
+ <p class="sub">Una misma forma de trabajar, en dos ciudades.</p>
+ <div class="ruta">
+  <svg class="linea" viewBox="0 0 1000 60" preserveAspectRatio="none"><path d="M250 30 C 420 -10, 580 70, 750 30" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="6 8" opacity=".75"/></svg>
+  <div class="ciudad"><span class="punto"></span><h3>Medellín</h3><address>C. C. Camino Real, local 302<br>Cra. 47 #52-86</address></div>
+  <div class="ciudad"><span class="punto"></span><h3>Bogotá</h3><span class="nuevo">Sede nueva</span><address>Centro Country, local 104<br>Cra. 15 #84A-24</address></div>
+ </div>
+</div></section>
+
+<section class="historias" id="historias"><div class="w">
+ <div>
+  <span class="eyebrow">Historias</span>
+  <h2>Sonrisas que ya se atrevieron</h2>
+  <blockquote>«Esta Navidad, sonríe con más confianza.»</blockquote>
+  <p>Cada caso empieza con una valoración: miramos tu sonrisa, te explicamos las opciones y decides con calma. Aquí iría la galería de antes y después de tus pacientes, con su permiso.</p>
+  <p class="nota">Fotos tomadas de los anuncios públicos del consultorio.</p>
+ </div>
+ <div class="par">
+  <figure><img src="img/antes-2.webp" alt="Sonrisa de una paciente antes del microdiseño"><figcaption>Antes</figcaption></figure>
+  <figure><img src="img/paciente-1.webp" alt="La misma paciente sonriendo después del tratamiento"><figcaption>Después</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="trat" id="tratamientos"><div class="w">
+ <span class="eyebrow">Tratamientos</span>
+ <h2>Odontología integral, de la valoración al resultado</h2>
+ <div class="lista">
+  <div class="item"><div class="n">01</div><h3>Microdiseño de sonrisa</h3><p>Para una sonrisa más armónica y natural.</p></div>
+  <div class="item"><div class="n">02</div><h3>Diseño de sonrisa</h3><p>Planeado según tu caso desde la valoración.</p></div>
+  <div class="item"><div class="n">03</div><h3>Valoración</h3><p>El primer paso: revisamos tu sonrisa y te explicamos las opciones.</p></div>
+ </div>
+ <p class="nota">Los tratamientos y textos definitivos se ajustan con el Dr. Nicolás.</p>
+</div></section>
+
+<section class="asis" id="asistente"><div class="w">
+ <div>
+  <span class="eyebrow">Tu asistente de citas</span>
+  <h2>Quien escribe a las once de la noche también recibe respuesta.</h2>
+  <p>Tus anuncios llevan a WhatsApp. El asistente contesta al instante, pregunta en qué sede quiere atenderse la persona, toma sus datos y te deja la valoración pedida para que tu equipo la confirme por la mañana.</p>
+  <ul><li>Distingue Medellín y Bogotá</li><li>Responde las preguntas frecuentes con tus propias palabras</li><li>No da precios ni promete nada que tú no hayas aprobado</li></ul>
+  <a class="btn lleno" href="https://wa.me/573235583126?text=Hola%2C%20quiero%20agendar%20mi%20valoraci%C3%B3n">Probar en WhatsApp</a>
+ </div>
+ <div class="tel" aria-label="Ejemplo de conversación con el asistente"><div class="pant">
+  <div class="barra"><i><svg style="color:var(--cafe)"><use href="#nr"/></svg></i><span>Centro Odontológico NR<small>en línea</small></span></div>
+  <div class="chat" id="chat"><span class="hora">Hoy</span></div>
+ </div></div>
+</div></section>
+
+<section class="cierre"><div class="w">
+ <h2>Tu historia también puede tener <em>un después</em>.</h2>
+ <a class="btn lleno" href="https://wa.me/573235583126?text=Hola%2C%20quiero%20agendar%20mi%20valoraci%C3%B3n">Escribir al 323 558 3126</a>
+</div></section>
+
+<footer><div class="w">
+ <div><b class="sans" style="letter-spacing:.25em;text-transform:uppercase">Nicolás Rojas · Odontología integral</b><br>Medellín: C. C. Camino Real, Cra. 47 #52-86, local 302<br>Bogotá: Centro Country, Cra. 15 #84A-24, local 104</div>
+ <div>WhatsApp 323 558 3126</div>
+ <p class="creatrs">Muestra preparada por Creatrs para Nicolás Rojas Odontología Integral con el material de sus anuncios públicos. Textos, fotos y tratamientos se ajustan con el consultorio antes de publicar.</p>
+</div></footer>
+
+<a class="flot" href="https://wa.me/573235583126?text=Hola%2C%20quiero%20agendar%20mi%20valoraci%C3%B3n" aria-label="Escribir por WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<script>
+const guion=[["yo","Hola, vi el anuncio de Navidad. ¿Atienden en Bogotá?","11:42 p. m."],["bot","¡Hola! Sí, tenemos sede nueva en Centro Country, Bogotá, y la de siempre en el C. C. Camino Real, Medellín. ¿En cuál te queda mejor?","11:42 p. m."],["yo","En Bogotá","11:43 p. m."],["bot","Perfecto. ¿Me compartes tu nombre y qué te gustaría mejorar de tu sonrisa? Le dejo tu valoración pedida al equipo y mañana te confirman la hora.","11:43 p. m."],["yo","Laura. Me interesa el microdiseño","11:44 p. m."],["bot","Gracias, Laura. Quedó tu solicitud de valoración en Bogotá para microdiseño. Te escribimos mañana temprano. 🤍","11:44 p. m."]];
+const chat=document.getElementById("chat");let i=0,iniciado=false;
+function siguiente(){if(i>=guion.length)return;const[q,t,h]=guion[i++];const d=document.createElement("div");d.className="b "+q;d.innerHTML=t+"<time>"+h+"</time>";chat.appendChild(d);chat.scrollTop=chat.scrollHeight;requestAnimationFrame(()=>d.classList.add("ver"));setTimeout(siguiente,i%2?1700:1200)}
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting&&!iniciado){iniciado=true;siguiente();o.disconnect()}},{threshold:.4}).observe(chat);
+</script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dra. Shara Barco · Dental Clinic · El Poblado, Medellín</title>
+<meta name="description" content="Diseño de sonrisa en cerámica o resina con la Dra. Shara Barco en El Poblado, Medellín. Pacientes de Puerto Rico, Costa Rica y Estados Unidos.">
+<meta property="og:title" content="Dra. Shara Barco Dental Clinic · su página web">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--carbon:#221c1c;--carbon2:#382e2e;--cobre:#a4745e;--cobre2:#7f5342;--arena:#bbb4a9;--lino:#f3efe9;--papel:#faf8f5;--wa:#1fa855}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Karla,system-ui,sans-serif;background:var(--papel);color:var(--carbon);line-height:1.65;font-size:17px}
+h1,h2,h3,.bod{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:400}
+.w{max-width:1160px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
+.esp{letter-spacing:.42em;text-transform:uppercase;font-size:11.5px;font-weight:500}
+header{position:absolute;inset:0 0 auto;z-index:5;color:#fff}
+header .w{display:flex;justify-content:space-between;align-items:center;height:86px;gap:16px}
+.logo{text-decoration:none;color:inherit;text-align:center;line-height:1.3}
+.logo b{display:block;font-weight:500}
+.logo small{display:block;font-family:"Bodoni Moda";letter-spacing:.3em;font-size:10px;text-transform:uppercase;opacity:.8}
+.lang{display:flex;gap:2px;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:3px;font-size:12.5px;font-weight:700}
+.lang button{background:none;border:0;color:#fff;padding:6px 12px;border-radius:99px;cursor:pointer;font:inherit}
+.lang button.on{background:#fff;color:var(--carbon)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:17px 28px;border-radius:2px;text-decoration:none;transition:.25s}
+.btn.cob{background:var(--cobre);color:#fff}.btn.cob:hover{background:var(--cobre2)}
+.btn.lin{border:1px solid currentColor;color:inherit}
+/* portada */
+.portada{position:relative;min-height:100vh;min-height:100svh;background:var(--carbon);color:#fff;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.portada .txt{padding:150px max(24px,5vw) 70px max(20px,calc((100vw - 1160px)/2 + 20px));display:flex;flex-direction:column;justify-content:center}
+.portada .esp{color:var(--arena)}
+h1{font-size:clamp(46px,6.2vw,88px);line-height:.98;margin:20px 0 22px}
+h1 i{color:var(--cobre)}
+.lead{font-size:19px;opacity:.85;max-width:27em;margin-bottom:32px}
+.acc{display:flex;gap:12px;flex-wrap:wrap}
+.portada .foto{position:relative;background:url(img/puerto-rico-v2.webp) center 20%/cover}
+.portada .foto:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--carbon) 0,transparent 30%)}
+/* pases de abordar: firma */
+.pases{padding:100px 0;background:var(--lino)}
+.cab{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.cab h2{font-size:clamp(34px,4.6vw,58px);line-height:1.02;max-width:12em}
+.cab p{max-width:25em;color:#4a403d}
+.fila{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pase{background:var(--papel);border-radius:14px;overflow:hidden;box-shadow:0 30px 50px -36px rgba(34,28,28,.5);display:flex;flex-direction:column}
+.pase img{width:100%;aspect-ratio:4/3.4;object-fit:cover;object-position:center 25%;display:block}
+.talon{padding:20px 22px 22px;position:relative;border-top:2px dashed var(--arena)}
+.talon:before,.talon:after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--lino)}
+.talon:before{left:-11px}.talon:after{right:-11px}
+.ruta{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ruta b{font-family:"Bodoni Moda";font-size:36px;font-weight:500;line-height:1}
+.ruta small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#7a6e69}
+.ruta svg{flex:1;height:20px;stroke:var(--cobre);fill:none;stroke-width:1.4}
+.pasajero{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;font-size:13.5px}
+.pasajero span{display:block;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#8a7f79}
+.frase{margin-top:14px;font-family:"Bodoni Moda";font-style:italic;font-size:18px;color:var(--cobre2)}
+.fuente{margin-top:22px;font-size:13px;color:#7a6e69}
+/* tratamiento */
+.trat{padding:110px 0}
+.trat .w{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.duo img{width:100%;border-radius:6px;display:block;aspect-ratio:4/5;object-fit:cover}
+.trat h2{font-size:clamp(34px,4.4vw,54px);line-height:1.04;margin:14px 0 18px}
+.lista{list-style:none;margin:24px 0 30px;border-top:1px solid #ddd5cc}
+.lista li{padding:14px 0;border-bottom:1px solid #ddd5cc;display:flex;gap:16px;align-items:baseline}
+.lista li b{font-family:"Bodoni Moda";font-size:22px;font-weight:400;color:var(--cobre);min-width:34px}
+/* testimonio video */
+.voz{background:var(--carbon2);color:#fff;padding:100px 0}
+.voz .w{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+.voz img{width:100%;border-radius:8px;display:block;aspect-ratio:1;object-fit:cover}
+.voz h2{font-size:clamp(32px,4vw,50px);line-height:1.05;margin:14px 0 18px}
+.voz .esp{color:var(--arena)}
+/* asistente */
+.asis{padding:110px 0;background:var(--lino)}
+.asis .w{display:grid;grid-template-columns:1fr 350px;gap:64px;align-items:center}
+.asis h2{font-size:clamp(32px,4.2vw,52px);line-height:1.04;margin:14px 0 16px}
+.asis .pts{display:grid;gap:12px;margin:22px 0 30px}
+.asis .pts div{padding-left:22px;position:relative}
+.asis .pts div:before{content:"";position:absolute;left:0;top:11px;width:10px;height:1px;background:var(--cobre)}
+.tel{background:var(--carbon);border-radius:40px;padding:12px;box-shadow:0 40px 70px -40px rgba(34,28,28,.7)}
+.pant{background:#ece5dd;border-radius:30px;overflow:hidden;height:560px;display:flex;flex-direction:column}
+.barra{background:var(--carbon2);color:#fff;padding:13px 16px;font-size:14px;font-weight:700}
+.barra small{display:block;font-weight:400;opacity:.7;font-size:11.5px}
+.chat{flex:1;overflow-y:auto;scroll-behavior:smooth;scrollbar-width:none;padding:16px 12px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.4}
+.bb{max-width:84%;padding:9px 12px;border-radius:14px;opacity:0;transform:translateY(8px);transition:.4s}
+.bb.ver{opacity:1;transform:none}
+.bb.yo{align-self:flex-end;background:#dcf8c6;border-bottom-right-radius:4px}
+.bb.bot{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
+.bb time{display:block;font-size:10.5px;opacity:.55;text-align:right}
+.cierre{padding:110px 0;text-align:center;background:var(--carbon);color:#fff}
+.cierre h2{font-size:clamp(38px,5.6vw,74px);line-height:1.02;margin:16px 0 28px}
+.cierre h2 i{color:var(--cobre)}
+.cierre .esp{color:var(--arena)}
+footer{background:var(--carbon);color:#cfc6c0;padding:0 0 34px;font-size:14px}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid rgba(255,255,255,.1);padding-top:26px}
+.creatrs{width:100%;font-size:12.5px;opacity:.7}
+.flot{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(0,0,0,.45)}
+.flot svg{width:30px;height:30px;fill:#fff}
+html:not([lang=en]) [data-en]{display:none!important}
+html[lang=en] [data-es]{display:none!important}
+@media (max-width:900px){
+ .portada{grid-template-columns:1fr}
+ .portada .foto{min-height:62vh;order:-1}
+ .portada .foto:before{background:linear-gradient(0deg,var(--carbon) 0,transparent 40%)}
+ .portada .txt{padding:10px 20px 70px}
+ .fila,.trat .w,.voz .w,.asis .w{grid-template-columns:1fr}
+ .tel{max-width:350px;margin:0 auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.chat>*{flex:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="wa" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.6 3.6 0 0 0-1.1 2.6 6.2 6.2 0 0 0 1.3 3.3 14.2 14.2 0 0 0 5.4 4.8c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></symbol>
+<symbol id="avion" viewBox="0 0 200 20"><path d="M0 10h80M120 10h80" stroke-dasharray="3 5"/><path d="M92 4l14 6-14 6 3-6z" fill="currentColor" stroke="none"/></symbol></svg>
+
+<header><div class="w">
+ <a class="logo" href="#"><b class="esp">Dra. Shara Barco</b><small>Dental clinic</small></a>
+ <div class="lang" role="group" aria-label="Idioma"><button class="on" data-l="es">ES</button><button data-l="en">EN</button></div>
+</div></header>
+
+<section class="portada">
+ <div class="txt">
+  <span class="esp" data-es>El Poblado · Medellín</span><span class="esp" data-en>El Poblado · Medellín, Colombia</span>
+  <h1 data-es>Tu sonrisa también puede <i>cruzar fronteras</i>.</h1>
+  <h1 data-en>Your smile can <i>cross borders</i> too.</h1>
+  <p class="lead" data-es>Diseño de sonrisa natural en cerámica o resina, con técnicas de mínima invasión y acompañamiento desde la valoración hasta el resultado final.</p>
+  <p class="lead" data-en>Natural smile design in ceramic or resin, with minimally invasive techniques and guidance from your first consultation to the final result.</p>
+  <div class="acc">
+   <a class="btn cob" href="https://wa.me/573137674792?text=Hola%20Dra.%20Shara%2C%20quiero%20mi%20valoraci%C3%B3n"><span data-es>Valoración gratuita</span><span data-en>Free consultation</span></a>
+   <a class="btn lin" href="#viajes"><span data-es>Ver sus historias</span><span data-en>Patient stories</span></a>
+  </div>
+ </div>
+ <div class="foto" role="img" aria-label="Paciente sonriendo después de su diseño de sonrisa"></div>
+</section>
+
+<section class="pases" id="viajes"><div class="w">
+ <div class="cab">
+  <h2 data-es>No hay distancia cuando se trata de cumplir un sueño</h2>
+  <h2 data-en>No distance is too far for a dream</h2>
+  <p data-es>Tus pacientes vuelan desde el Caribe y Estados Unidos. Cada historia, como un pase de abordar hacia Medellín.</p>
+  <p data-en>Your patients fly in from the Caribbean and the United States. Each story is a boarding pass to Medellín.</p>
+ </div>
+ <div class="fila">
+  <article class="pase"><img src="img/puerto-rico-v2.webp" alt="Wandinette, paciente de Puerto Rico, sonriendo">
+   <div class="talon"><div class="ruta"><div><b>SJU</b><small>San Juan</small></div><svg><use href="#avion"/></svg><div style="text-align:right"><b>MDE</b><small>Medellín</small></div></div>
+   <div class="pasajero"><div><span data-es>Paciente</span><span data-en>Patient</span>Wandinette</div><div><span data-es>Desde</span><span data-en>From</span>Puerto Rico</div></div>
+   <p class="frase" data-es>«Tu sonrisa también puede cruzar fronteras»</p><p class="frase" data-en>“Your smile can cross borders too”</p></div></article>
+  <article class="pase"><img src="img/costa-rica.webp" alt="Jeremy, paciente de Costa Rica, en el consultorio">
+   <div class="talon"><div class="ruta"><div><b>SJO</b><small>San José</small></div><svg><use href="#avion"/></svg><div style="text-align:right"><b>MDE</b><small>Medellín</small></div></div>
+   <div class="pasajero"><div><span data-es>Paciente</span><span data-en>Patient</span>Jeremy</div><div><span data-es>Desde</span><span data-en>From</span>Costa Rica</div></div>
+   <p class="frase" data-es>Vino a cumplir un sueño en su cumpleaños</p><p class="frase" data-en>He came to fulfil a birthday dream</p></div></article>
+  <article class="pase"><img src="img/new-york.webp" alt="Sandra, paciente de Nueva York, junto a la Dra. Shara Barco">
+   <div class="talon"><div class="ruta"><div><b>NYC</b><small>Nueva York</small></div><svg><use href="#avion"/></svg><div style="text-align:right"><b>MDE</b><small>Medellín</small></div></div>
+   <div class="pasajero"><div><span data-es>Paciente</span><span data-en>Patient</span>Sandra</div><div><span data-es>Desde</span><span data-en>From</span>New York</div></div>
+   <p class="frase" data-es>Su testimonio, junto a la doctora</p><p class="frase" data-en>Her story, next to the doctor</p></div></article>
+ </div>
+ <p class="fuente" data-es>Historias y fotos tomadas de los anuncios públicos de la clínica. #DentalTourMedellín</p>
+ <p class="fuente" data-en>Stories and photos from the clinic's public ads. #DentalTourMedellín</p>
+</div></section>
+
+<section class="trat"><div class="w">
+ <div class="duo"><img src="img/ceramica.webp" alt="Antes y después de un diseño de sonrisa en cerámica"><img src="img/lentes.webp" alt="Antes y después con lentes cerámicos"></div>
+ <div>
+  <span class="esp" style="color:var(--cobre2)" data-es>Diseño de sonrisa</span><span class="esp" style="color:var(--cobre2)" data-en>Smile design</span>
+  <h2 data-es>Cerámica o resina, decidido contigo</h2><h2 data-en>Ceramic or resin, decided with you</h2>
+  <ul class="lista">
+   <li><b>I</b><span data-es>Diseño de sonrisa natural en cerámica o resina</span><span data-en>Natural smile design in ceramic or resin</span></li>
+   <li><b>II</b><span data-es>Color estable y estética personalizada</span><span data-en>Stable colour, personalised aesthetics</span></li>
+   <li><b>III</b><span data-es>Técnicas de mínima invasión</span><span data-en>Minimally invasive techniques</span></li>
+   <li><b>IV</b><span data-es>Acompañamiento desde la valoración hasta el resultado final</span><span data-en>Guidance from consultation to final result</span></li>
+  </ul>
+  <a class="btn cob" href="https://wa.me/573137674792?text=Hola%20Dra.%20Shara%2C%20quiero%20mi%20valoraci%C3%B3n"><span data-es>Agendar valoración gratuita</span><span data-en>Book a free consultation</span></a>
+ </div>
+</div></section>
+
+<section class="voz"><div class="w">
+ <img src="img/doctora.webp" alt="La Dra. Shara Barco en su consultorio">
+ <div>
+  <span class="esp" data-es>La doctora</span><span class="esp" data-en>The doctor</span>
+  <h2 data-es>¿Porcelana o resina? Ella te lo explica.</h2><h2 data-en>Porcelain or resin? She explains it.</h2>
+  <p data-es>En sus videos la Dra. Shara compara materiales y muestra cada caso. Aquí esos videos tendrían su sitio, ordenados por tratamiento, para que quien llega desde un anuncio los vea antes de escribir.</p>
+  <p data-en>In her videos Dr. Shara compares materials and shows each case. Here they would live in one place, by treatment, so visitors watch them before writing.</p>
+ </div>
+</div></section>
+
+<section class="asis"><div class="w">
+ <div>
+  <span class="esp" style="color:var(--cobre2)" data-es>Tu asistente</span><span class="esp" style="color:var(--cobre2)" data-en>Your assistant</span>
+  <h2 data-es>Quien escribe desde otro país no debería esperar a mañana.</h2>
+  <h2 data-en>Patients abroad shouldn't wait until tomorrow.</h2>
+  <div class="pts">
+   <div data-es>Responde en español o en inglés, a cualquier hora</div><div data-en>Replies in Spanish or English, any time</div>
+   <div data-es>Pide fechas de viaje y fotos de la sonrisa</div><div data-en>Asks for travel dates and smile photos</div>
+   <div data-es>Deja la valoración pedida para que tu equipo la confirme</div><div data-en>Leaves the consultation requested for your team to confirm</div>
+  </div>
+  <a class="btn cob" href="https://wa.me/573137674792?text=Hola%20Dra.%20Shara%2C%20quiero%20mi%20valoraci%C3%B3n">WhatsApp 313 767 4792</a>
+ </div>
+ <div class="tel" aria-label="Ejemplo de conversación con el asistente"><div class="pant">
+  <div class="barra">Dra. Shara Barco · Dental Clinic<small>en línea</small></div>
+  <div class="chat" id="chat"></div>
+ </div></div>
+</div></section>
+
+<section class="cierre"><div class="w">
+ <span class="esp" data-es>Valoración gratuita</span><span class="esp" data-en>Free consultation</span>
+ <h2 data-es>Tu próximo viaje puede <i>cambiar tu sonrisa</i>.</h2><h2 data-en>Your next trip could <i>change your smile</i>.</h2>
+ <a class="btn cob" href="https://wa.me/573137674792?text=Hola%20Dra.%20Shara%2C%20quiero%20mi%20valoraci%C3%B3n"><span data-es>Escribir a la clínica</span><span data-en>Message the clinic</span></a>
+</div></section>
+
+<footer><div class="w">
+ <div><b class="esp">Dra. Shara Barco · Dental clinic</b><br>Block Centro Empresarial, Cra. 43A #19-17, consultorio 321, El Poblado, Medellín</div>
+ <div>WhatsApp +57 313 767 4792</div>
+ <p class="creatrs">Muestra preparada por Creatrs para la Dra. Shara Barco con el material de sus anuncios públicos. Textos y fotos se ajustan con la clínica antes de publicar.</p>
+</div></footer>
+<a class="flot" href="https://wa.me/573137674792?text=Hola%20Dra.%20Shara%2C%20quiero%20mi%20valoraci%C3%B3n" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
+<script>
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{document.documentElement.lang=b.dataset.l;document.querySelectorAll("[data-l]").forEach(x=>x.classList.toggle("on",x===b))});
+const guion=[["yo","Hi! I'm in San Juan, Puerto Rico. I saw Wandinette's video. Do you do ceramic veneers?","11:20 p. m."],["bot","Hi! Yes, Dr. Shara does smile design in ceramic or resin, and the consultation is free. When are you planning to travel to Medellín?","11:20 p. m."],["yo","Maybe in February","11:21 p. m."],["bot","Great. Could you send a front photo of your smile? I'll pass it to the team so they can suggest consultation dates for your trip. 🤍","11:21 p. m."]];
+const chat=document.getElementById("chat");let i=0,ok=false;
+function sig(){if(i>=guion.length)return;const[q,t,h]=guion[i++];const d=document.createElement("div");d.className="bb "+q;d.innerHTML=t+"<time>"+h+"</time>";chat.appendChild(d);chat.scrollTop=chat.scrollHeight;requestAnimationFrame(()=>d.classList.add("ver"));setTimeout(sig,1800)}
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting&&!ok){ok=true;sig();o.disconnect()}},{threshold:.4}).observe(chat);
+</script>
+</body>
+</html>
