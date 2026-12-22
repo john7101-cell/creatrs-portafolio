@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Central Don Guillo — demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--rojo:#d7262b;--rojo2:#a81b1f;--amarillo:#ffc425;--carbon:#1f1b19;--crema:#fff8ec;--linea:#ecdcc0;--gris:#6f655c;
+--wa:#25d366;--rappi:#ff441f;--didi:#fc7a1e;--tel:#3b6fd6}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--crema);color:var(--carbon);font-size:14px}
+header{background:var(--rojo);color:#fff;display:flex;align-items:center;gap:16px;padding:10px 20px;border-bottom:4px solid var(--amarillo)}
+.logo{width:42px;height:42px;border-radius:50%;background:var(--amarillo);display:grid;place-items:center;font-size:22px;border:3px solid #fff}
+header h1{font-family:'Archivo Black',sans-serif;font-size:20px;margin:0;letter-spacing:.5px}
+header small{opacity:.85;display:block;font-size:12px}
+header select{margin-left:auto;padding:7px 10px;border-radius:8px;border:0;font:inherit;font-weight:600}
+.demo{background:var(--amarillo);color:var(--carbon);font-size:12px;padding:6px 20px;font-weight:600}
+main{display:grid;grid-template-columns:380px 1fr;gap:16px;padding:16px;height:calc(100vh - 100px);min-height:600px}
+/* WhatsApp */
+.wa{background:#efe7dd;border-radius:14px;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--linea)}
+.wa-top{background:#075e54;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.wa-top b{display:block}.wa-top span{font-size:12px;opacity:.8}
+.wa-top button{margin-left:auto}
+#chat{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:6px}
+.m{max-width:84%;padding:7px 10px;border-radius:8px;line-height:1.35;white-space:pre-line;box-shadow:0 1px 1px #0001}
+.m.in{background:#fff;align-self:flex-start}
+.m.out{background:#d9fdd3;align-self:flex-end}
+.m.sys{align-self:center;background:#fff3c4;font-size:12px;color:#5c4a00}
+.wa form{display:flex;gap:8px;padding:10px;background:#f0f0f0}
+.wa input{flex:1;border:0;border-radius:20px;padding:10px 14px;font:inherit}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:8px 12px;font-weight:600}
+.btn-wa{background:var(--wa);color:#fff;border-radius:20px}
+.btn-sm{font-size:12px;padding:5px 9px;background:#ffffff22;color:#fff;border:1px solid #ffffff55}
+/* tablero */
+.panel{display:flex;flex-direction:column;gap:12px;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.stat{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:10px 12px}
+.stat b{font-family:'Archivo Black',sans-serif;font-size:20px;display:block}
+.stat span{font-size:12px;color:var(--gris)}
+.board{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;min-height:0}
+.col{background:#fff;border:1px solid var(--linea);border-radius:12px;display:flex;flex-direction:column;min-height:0}
+.col h2{font-size:13px;text-transform:uppercase;letter-spacing:.6px;margin:0;padding:10px 12px;border-bottom:1px solid var(--linea);display:flex;justify-content:space-between}
+.col .lista{overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:10px}
+.card{border:1px solid var(--linea);border-left:5px solid var(--c);border-radius:10px;padding:10px;background:#fffdf8;animation:entra .4s}
+.card.nuevo{box-shadow:0 0 0 3px var(--amarillo)}
+@keyframes entra{from{transform:translateY(-8px);opacity:0}}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.tag{font-size:11px;font-weight:700;color:#fff;background:var(--c);padding:2px 7px;border-radius:20px}
+.card h3{margin:6px 0 2px;font-size:14px}
+.card ul{margin:4px 0;padding-left:16px;color:#3d3632}
+.card .meta{font-size:12px;color:var(--gris)}
+.card .total{font-weight:700}
+.card .acc{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.b-rojo{background:var(--rojo);color:#fff}.b-claro{background:#f3e9d6;color:var(--carbon)}
+.via{font-size:12px;font-weight:700;color:var(--rojo2)}
+/* modal */
+dialog{border:0;border-radius:16px;padding:0;width:min(720px,94vw);box-shadow:0 20px 60px #0005}
+dialog::backdrop{background:#1f1b1999}
+.mod-h{background:var(--rojo);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.mod-h h2{margin:0;font-size:17px}
+.mod-b{padding:16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.opc{display:flex;flex-direction:column;gap:8px}
+.opc button{text-align:left;background:#fff;border:2px solid var(--linea);padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.opc button:hover{border-color:var(--rojo)}
+.opc button small{font-weight:400;color:var(--gris)}
+.opc .api{color:#0a7d3e}.opc .man{color:#9a6500}
+pre{background:#1f1b19;color:#fbeed6;border-radius:10px;padding:12px;font-size:12px;white-space:pre-wrap;margin:0;max-height:330px;overflow:auto}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--carbon);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;transition:.3s;pointer-events:none}
+.toast.ver{opacity:1}
+/* alertas del equipo */
+#alertas{display:flex;flex-direction:column;gap:10px}
+.alerta{background:#fff;border:2px solid var(--rojo);border-radius:12px;padding:10px 12px}
+.alerta h3{margin:0 0 4px;font-size:14px;color:var(--rojo2)}
+.alerta .hilo{max-height:180px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;margin:6px 0;background:#efe7dd;border-radius:8px;padding:8px}
+.alerta .hilo div{max-width:85%;padding:5px 8px;border-radius:7px;white-space:pre-line;font-size:13px}
+.alerta .hilo .c{background:#fff;align-self:flex-start}.alerta .hilo .a{background:#d9fdd3;align-self:flex-end}
+.alerta .hilo .e{background:#cfe3ff;align-self:flex-end}
+.alerta form{display:flex;gap:6px}.alerta input{flex:1;padding:8px;border-radius:8px;border:1px solid var(--linea);font:inherit}
+body.prod main{grid-template-columns:1fr}body.prod .wa{display:none}
+@media (max-width:560px){.board{grid-template-columns:1fr}}
+@media (max-width:1100px){main{grid-template-columns:1fr;height:auto}.wa{height:560px}.board{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🐔</div>
+  <div><h1>CENTRAL DON GUILLO</h1><small>Todos los pedidos, un solo tablero · siempre rico desde 1998</small></div>
+  <select id="filtroSede" aria-label="Sede"></select>
+</header>
+<div class="demo"><a href="../" style="color:inherit">← Volver a la explicación</a> · DEMO de Creatrs · el agente y las integraciones están simulados · precios de referencia tomados de Rappi (por confirmar)</div>
+<main>
+  <section class="wa">
+    <div class="wa-top"><div class="logo" style="width:34px;height:34px;font-size:17px">🐔</div>
+      <div><b>Pollos Don Guillo</b><span>Asistente de domicilios · en línea</span></div>
+      <button class="btn-sm" id="btnDemo">▶ Demo</button><button class="btn-sm" id="btnReset">Nuevo chat</button></div>
+    <div id="chat"></div>
+    <form id="f"><input id="txt" placeholder="Escribe como cliente… ej: medio pollo asado con papas" autocomplete="off"><button class="btn-wa">Enviar</button></form>
+  </section>
+  <section class="panel">
+    <div id="alertas"></div>
+    <div class="stats" id="stats"></div>
+    <div class="board" id="board"></div>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <div class="mod-h"><h2 id="dlgT">Despachar pedido</h2><button class="b-claro" id="dlgX">Cerrar</button></div>
+  <div class="mod-b">
+    <div class="opc" id="opciones"></div>
+    <div><p style="margin:0 0 6px;font-weight:700">Pedido listo para pegar en cualquier app</p><pre id="txtPedido"></pre>
+      <button class="b-claro" id="btnCopiar" style="margin-top:8px">Copiar texto</button></div>
+  </div>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+// ---------- datos (de agente/menu.json) ----------
+const PRODUCTOS = {
+ pa1:["Pollo asado entero",56700], pa12:["1/2 pollo asado",29000], pa14:["1/4 pollo asado",17700],
+ pb1:["Pollo broaster entero",60500], pb12:["1/2 pollo broaster",32800], pb14:["1/4 pollo broaster",20200],
+ cc:["Combo contramuslo",18900], cm:["Combo muslo",18900], ca:["Combo ala",18900], cp:["Combo pechuga",22700], cab:["Combo alitas BBQ",23900],
+ b14:["Bandeja pollo 1/4 asado",27800], bb:["Bandeja pollo broaster",18900], bap:["Bandeja arroz con pollo",18900],
+ caz:["Cazuela de frijoles",35200], con:["Consomé",12000], tor:["Tornaguillo",14400],
+ pap:["Papas a la francesa",11400], yuc:["Yuquitas fritas",11400], fri:["Porción de frijoles",11400], ens:["Ensalada dulce",11400], arr:["Porción de arroz",5000]
+};
+const DOMICILIO = 5000;
+const SEDES = [
+ {id:"laureles",nombre:"Laureles",min:35,barrios:["laureles","estadio","la america","florida nueva","velodromo","simon bolivar","san joaquin"]},
+ {id:"conquistadores",nombre:"Conquistadores",min:35,barrios:["conquistadores","carlos e restrepo","suramericana","naranjal","los colores"]},
+ {id:"calasanz",nombre:"Calasanz",min:40,barrios:["calasanz","floresta","robledo","pilarica","ferrini"]},
+ {id:"santalucia",nombre:"Santa Lucía",min:40,barrios:["santa lucia","san javier","belencito","la palma","alcazares"]},
+ {id:"sabaneta",nombre:"Sabaneta",min:45,barrios:["sabaneta","envigado","la estrella","aves maria","mayorca"]}
+];
+const ORIGEN = {whatsapp:["WhatsApp · agente","var(--wa)"],rappi:["Rappi","var(--rappi)"],didi:["DiDi Food","var(--didi)"],telefono:["Teléfono","var(--tel)"]};
+const MENSAJEROS = [
+ {id:"propio",n:"Domiciliario propio",d:"Le llega el pedido por WhatsApp al domiciliario de turno",t:"api",tx:"Automático"},
+ {id:"mu",n:"Mensajeros Urbanos",d:"Crea el servicio por API y trae el rastreo",t:"api",tx:"Automático (API)"},
+ {id:"picap",n:"Picap",d:"Copia el pedido y abre Picap",t:"man",tx:"1 clic + pegar"},
+ {id:"rfavor",n:"Rappi Favor",d:"Copia el pedido y abre Rappi",t:"man",tx:"1 clic + pegar"},
+ {id:"didient",n:"DiDi Entrega",d:"Copia el pedido y abre DiDi",t:"man",tx:"1 clic + pegar"}
+];
+const COLS = [["nuevo","Nuevos"],["cocina","En cocina"],["listo","Listos"],["camino","En camino"]];
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pesos = n=>"$"+Math.round(n).toLocaleString("es-CO");
+const norm = s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+
+// ---------- pedidos de ejemplo ----------
+let seq = 1040;
+const ahora = Date.now();
+let pedidos = [
+ mk("rappi",{nombre:"Andrés (Rappi)",dir:"Cl 35 #80-12",barrio:"La América",sede:"laureles",items:[["pa12",1],["pap",1]],pago:"Pagado en Rappi",estado:"cocina",hace:9}),
+ mk("didi",{nombre:"Sara (DiDi)",dir:"Cra 70 #44-60",barrio:"Estadio",sede:"laureles",items:[["cp",2]],pago:"Pagado en DiDi",estado:"nuevo",hace:2}),
+ mk("telefono",{nombre:"Don Jairo",dir:"Cl 48 #92-10",barrio:"Santa Lucía",sede:"santalucia",items:[["pa1",1],["con",2]],pago:"Efectivo · paga con $100.000",estado:"listo",hace:22}),
+ mk("whatsapp",{nombre:"Marcela",dir:"Cra 43A #75 Sur-20",barrio:"Sabaneta",sede:"sabaneta",items:[["b14",2]],pago:"Nequi",estado:"camino",hace:41,via:"Mensajeros Urbanos"})
+];
+function mk(origen,o){
+ const items=o.items.map(([id,c])=>({id,nombre:PRODUCTOS[id][0],precio:PRODUCTOS[id][1],cantidad:c}));
+ const sub=items.reduce((a,i)=>a+i.precio*i.cantidad,0);
+ const plataforma = origen==="rappi"||origen==="didi";
+ return {n:++seq,origen,cliente:o.nombre,direccion:o.dir,barrio:o.barrio,sede:o.sede,items,subtotal:sub,
+  domicilio:plataforma?0:DOMICILIO,total:sub+(plataforma?0:DOMICILIO),pago:o.pago,estado:o.estado,t:ahora-(o.hace||0)*60000,via:o.via||(plataforma?ORIGEN[origen][0]+" (su repartidor)":null),nuevo:false};
+}
+
+// ---------- tablero ----------
+const sel=$("#filtroSede");
+sel.innerHTML='<option value="">Todas las sedes</option>'+SEDES.map(s=>`<option value="${s.id}">Sede ${s.nombre}</option>`).join("");
+sel.onchange=render;
+function render(){
+ const f=sel.value, vis=pedidos.filter(p=>!f||p.sede===f);
+ $("#board").innerHTML=COLS.map(([k,t])=>{
+  const ps=vis.filter(p=>p.estado===k);
+  return `<div class="col"><h2>${t}<span>${ps.length}</span></h2><div class="lista">${ps.map(card).join("")||'<p class="meta" style="text-align:center">—</p>'}</div></div>`}).join("");
+ const hoy=pedidos.length, ventas=pedidos.reduce((a,p)=>a+p.total,0);
+ const wa=pedidos.filter(p=>p.origen==="whatsapp"), waV=wa.reduce((a,p)=>a+p.subtotal,0);
+ const porCanal=Object.keys(ORIGEN).map(k=>`${ORIGEN[k][0].split(" ")[0]} ${pedidos.filter(p=>p.origen===k).length}`).join(" · ");
+ $("#stats").innerHTML=[
+  [hoy,"Pedidos hoy"],[pesos(ventas),"Ventas"],[pesos(hoy?ventas/hoy:0),"Ticket promedio"],
+  [wa.length,"Por WhatsApp (sin comisión)"],[porCanal,"Por canal"]
+ ].map(([b,s],i)=>`<div class="stat"><b style="${i==4?'font-size:13px;font-family:Inter;font-weight:700':''}">${b}</b><span>${s}</span></div>`).join("");
+}
+function card(p){
+ const [lab,col]=ORIGEN[p.origen], sede=SEDES.find(s=>s.id===p.sede);
+ const min=Math.max(0,Math.round((Date.now()-p.t)/60000));
+ const plataforma=p.origen==="rappi"||p.origen==="didi";
+ let acc="";
+ if(p.estado==="nuevo") acc=`<button class="b-rojo" onclick="mover(${p.n},'cocina')">A cocina</button>`;
+ if(p.estado==="cocina") acc=`<button class="b-rojo" onclick="mover(${p.n},'listo')">Listo</button>`;
+ if(p.estado==="listo") acc=plataforma?`<button class="b-rojo" onclick="mover(${p.n},'camino')">Entregado a ${lab}</button>`:`<button class="b-rojo" onclick="despachar(${p.n})">🛵 Despachar</button>`;
+ if(p.estado==="camino") acc=`<button class="b-claro" onclick="entregado(${p.n})">✔ Entregado</button>`;
+ return `<div class="card ${p.nuevo?'nuevo':''}" style="--c:${col}">
+  <div class="top"><span class="tag">${lab}</span><span class="meta">#${p.n} · hace ${min} min</span></div>
+  <h3>${esc(p.cliente)}</h3>${p.telefono?`<div class="meta">📱 +${esc(p.telefono)}</div>`:""}
+  <div class="meta">📍 ${esc(p.direccion)} · ${esc(p.barrio)} → <b>Sede ${sede?sede.nombre:"?"}</b></div>
+  <ul>${p.items.map(i=>`<li>${esc(i.cantidad)} × ${esc(i.nombre)}${i.nota?` <i>(${esc(i.nota)})</i>`:""}</li>`).join("")}</ul>
+  <div class="meta">${esc(p.pago)}</div>${p.notas?`<div class="meta">📝 ${esc(p.notas)}</div>`:""}
+  <div class="total">${pesos(p.total)}</div>
+  ${p.via&&p.estado==="camino"?`<div class="via">🛵 ${esc(p.via)}</div>`:""}
+  <div class="acc">${acc}</div></div>`;
+}
+function guardarEstado(p,extra){
+ if(!p||!p.real||!location.protocol.startsWith("http"))return;
+ fetch("/api/pedidos/"+p.n,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({estado:p.estado},extra||{}))})
+  .then(r=>{if(r.status===401)location.href="/entrar";else if(!r.ok)toast("⚠ No se guardó el cambio del pedido #"+p.n)})
+  .catch(()=>toast("⚠ Sin conexión: el cambio del pedido #"+p.n+" no se guardó"));
+}
+function mover(n,e){const p=pedidos.find(x=>x.n===n);p.estado=e;p.nuevo=false;guardarEstado(p);render()}
+function entregado(n){const p=pedidos.find(x=>x.n===n);if(p){p.estado="entregado";guardarEstado(p)}pedidos=pedidos.filter(x=>x.n!==n);toast("Pedido #"+n+" entregado ✔");render()}
+setInterval(render,30000);
+
+// ---------- despacho ----------
+let actual=null;
+function textoPedido(p){
+ const sede=SEDES.find(s=>s.id===p.sede)||{nombre:"POR ASIGNAR"};
+ return `POLLOS DON GUILLO · Sede ${sede.nombre}
+Pedido #${p.n}
+Recoger: sede ${sede.nombre}
+Entregar a: ${p.cliente}
+Dirección: ${p.direccion}, ${p.barrio}${p.referencia?"\nReferencia: "+p.referencia:""}
+${p.items.map(i=>`- ${i.cantidad} x ${i.nombre}`).join("\n")}
+Cobrar al cliente: ${/efectivo/i.test(p.pago)?pesos(p.total)+" ("+p.pago+")":"$0 (ya pagó: "+p.pago+")"}`;
+}
+function despachar(n){
+ actual=pedidos.find(x=>x.n===n);
+ $("#dlgT").textContent="Despachar pedido #"+n+" · "+actual.cliente;
+ $("#txtPedido").textContent=textoPedido(actual);
+ $("#opciones").innerHTML=MENSAJEROS.map(m=>`<button onclick="enviarPor('${m.id}')"><b>${m.n}</b><small>${m.d}</small><small class="${m.t}">● ${m.tx}</small></button>`).join("");
+ $("#dlg").showModal();
+}
+function enviarPor(id){
+ const m=MENSAJEROS.find(x=>x.id===id);
+ if(m.t==="man"){navigator.clipboard?.writeText($("#txtPedido").textContent);toast("Pedido copiado · pégalo en "+m.n+" (demo: no se abre la app)")}
+ else toast(m.n+": servicio creado (simulado en el demo)");
+ actual.estado="camino";actual.via=m.n;guardarEstado(actual,{via:m.n});$("#dlg").close();render();
+}
+$("#dlgX").onclick=()=>$("#dlg").close();
+$("#btnCopiar").onclick=()=>{navigator.clipboard?.writeText($("#txtPedido").textContent);toast("Texto copiado")};
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("ver");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("ver"),2600)}
+
+// ---------- agente de WhatsApp (simulado con reglas; en producción lo hace Claude con PROMPT-AGENTE.md) ----------
+const NUM={un:1,una:1,uno:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6};
+const Q="(?:(\\d+|un|una|uno|dos|tres|cuatro|cinco|seis)\\s+)?";
+const REGLAS=[
+ [/bandeja(?:s)?\s+(?:de\s+)?(?:pollo\s+)?(?:1\/4\s+|cuarto\s+)?asad/,()=>"b14"],
+ [/bandeja(?:s)?\s+(?:de\s+)?(?:pollo\s+)?broaster/,()=>"bb"],
+ [/(?:bandejas?\s+(?:de\s+)?)?arroz con pollo/,()=>"bap"],
+ [/bandejas?\s+(?:de\s+)?arroz/,()=>"bap"],
+ [/cazuela(?:s)?(?:\s+de\s+frijol(?:es)?)?/,()=>"caz"],[/consome/,()=>"con"],[/tornaguillo/,()=>"tor"],
+ [/(?:medios?|1\/2)\s+pollos?(\s+(?:asados?|broaster))?/,m=>tipo("12",m)],
+ [/(?:un\s+)?(?:cuartos?|1\/4)\s+(?:de\s+)?pollos?(\s+(?:asados?|broaster))?/,m=>tipo("14",m)],
+ [/pollo(?:s)?(?:\s+enteros?)?(\s+(?:asados?|broaster))?/,m=>tipo("1",m)],
+ [/(?:combos?\s+(?:de\s+)?)?alitas/,()=>"cab"],[/(?:combos?\s+(?:de\s+)?)?contramuslos?/,()=>"cc"],[/(?:combos?\s+(?:de\s+)?)?muslos?/,()=>"cm"],
+ [/(?:combos?\s+(?:de\s+)?)?pechugas?/,()=>"cp"],[/combos?\s+(?:de\s+)?alas?\b/,()=>"ca"],
+ [/papa/,()=>"pap"],[/yuca|yuquita/,()=>"yuc"],[/frijol/,()=>"fri"],[/ensalada/,()=>"ens"],[/arroz/,()=>"arr"]
+];
+function tipo(tam,m){const t=m[1]||"";return /broaster/.test(t)?"pb"+tam:/asad/.test(t)?"pa"+tam:"?"+tam}
+function leerItems(txt){
+ let s=" "+norm(txt)+" ", out=[];
+ for(const [re,fn] of REGLAS){
+  const r=new RegExp(Q+re.source,"g"); let m;
+  while((m=r.exec(s))){const cant=m[1]?(NUM[m[1]]||parseInt(m[1])):1; const sub=m[0].replace(new RegExp("^"+Q),"").match(re);
+   out.push({id:fn(sub),cantidad:cant}); s=s.slice(0,m.index)+" ".repeat(m[0].length)+s.slice(m.index+m[0].length); r.lastIndex=0;}
+ }
+ return out;
+}
+const SI=/^(si|sii+|dale|claro|listo|bueno|ok|de una|confirmo|confirmado|sí)\b/;
+let E;
+function nuevoChat(){E={fase:"pedido",items:[],saludo:false};$("#chat").innerHTML="";sys("Así ve el cliente el WhatsApp de Don Guillo")}
+function sys(t){add(t,"sys")}
+function add(t,c){const d=document.createElement("div");d.className="m "+c;d.textContent=t;$("#chat").appendChild(d);$("#chat").scrollTop=1e6}
+function bot(arr){arr=[].concat(arr);let d=500;arr.forEach(t=>{setTimeout(()=>add(t,"in"),d);d+=700})}
+function listaItems(){return E.items.map(i=>`• ${i.cantidad} × ${PRODUCTOS[i.id][0]} — ${pesos(PRODUCTOS[i.id][1]*i.cantidad)}`).join("\n")}
+function sub(){return E.items.reduce((a,i)=>a+PRODUCTOS[i.id][1]*i.cantidad,0)}
+
+function responder(txt){
+ const t=norm(txt);
+ if(/eres (un )?(bot|robot|persona|humano|ia)|hablo con (una )?persona|es un bot/.test(t))
+  return bot("Soy el asistente de Don Guillo 🙂 te tomo el pedido en un momentico, y si prefieres te paso con alguien del equipo.");
+ if(/queja|reclamo|llego (frio|mal)|asesor|humano|hablar con alguien/.test(t)){
+  sys("⚠ Escalado: se avisa al encargado de turno y el agente se pausa en este chat");
+  return bot("Uy, qué pena. Te paso ya con alguien del equipo para que te lo resuelva 🙏");
+ }
+ switch(E.fase){
+ case "pedido":{
+  const its=leerItems(txt);
+  if(!its.length){
+   if(!E.saludo){E.saludo=true;return bot(["¡Hola veci! Bienvenido a Pollos Don Guillo 🍗 siempre rico desde 1998.","¿Qué te mandamos hoy? El ½ pollo asado con papitas es el que más sale."])}
+   return bot("Cuéntame qué quieres pedir, por ejemplo: «medio pollo asado y una cazuela» 🙂");
+  }
+  E.items.push(...its); return siguiente();
+ }
+ case "tipo":{
+  const tp=/broaster|frito|apanado/.test(t)?"pb":/asad/.test(t)?"pa":null;
+  if(!tp) return bot("¿Lo quieres asado o broaster? 🔥");
+  E.items.forEach(i=>{if(i.id[0]==="?")i.id=tp+i.id.slice(1)}); return siguiente();
+ }
+ case "adicion":{
+  if(SI.test(t)) E.items.push({id:"pap",cantidad:1});
+  else {const its=leerItems(txt).filter(i=>i.id[0]!=="?"); E.items.push(...its)}
+  E.adicionHecha=true; E.fase="nombre"; return bot("¡Listo! ¿A nombre de quién lo mandamos?");
+ }
+ case "nombre":{
+  E.nombre=txt.replace(/^(soy|me llamo|a nombre de)\s+/i,"").trim().replace(/^./,c=>c.toUpperCase());
+  E.fase="direccion"; return bot(`Con gusto, ${E.nombre.split(" ")[0]}. ¿Me regalas la dirección con barrio y una referencia?`);
+ }
+ case "direccion": case "barrio":{
+  if(E.fase==="direccion") E.direccion=txt.trim();
+  const sede=SEDES.find(s=>s.barrios.some(b=>t.includes(b)));
+  if(!sede){
+   if(E.fase==="barrio"){sys("⚠ Barrio sin sede asignada: lo revisa una persona");return bot("Déjame confirmar con el equipo si llegamos hasta allá y ya te escribo 🙏")}
+   E.fase="barrio"; return bot("¿En qué barrio queda? Así te lo mando desde la sede más cercana 🛵");
+  }
+  if(E.fase==="barrio") E.barrioTxt=txt.trim();
+  E.sede=sede; E.barrio=sede.barrios.find(b=>t.includes(b)).replace(/\b\w/g,c=>c.toUpperCase());
+  E.fase="pago"; return bot(`Perfecto, te lo mandamos desde la sede ${sede.nombre}. ¿Cómo vas a pagar: efectivo, Nequi/transferencia o datáfono?`);
+ }
+ case "pago":{
+  if(/efectivo|plata|cash/.test(t)){E.pago="Efectivo";const n=monto(t);if(n){E.pagaCon=n;return resumen()}E.fase="cambio";return bot("¿Con cuánto pagas, para llevarte el cambio?")}
+  if(/nequi|transfer|daviplata|bancolombia/.test(t)){E.pago="Nequi / transferencia";return resumen()}
+  if(/datafono|tarjeta/.test(t)){E.pago="Datáfono (el domiciliario lo lleva)";return resumen()}
+  return bot("¿Efectivo, Nequi/transferencia o datáfono?");
+ }
+ case "cambio":{const n=monto(t);if(!n)return bot("¿Con cuánto pagas? Ej: 50 mil");E.pagaCon=n;return resumen()}
+ case "confirmar":{
+  if(SI.test(t)) return crear();
+  E.fase="pedido";E.items=[];return bot("Sin problema, ¿qué le cambiamos? Escríbeme otra vez el pedido como lo quieres.");
+ }
+ case "fin": if(/nuevo|otro/.test(t)){nuevoChat();return} return bot("¡Gracias por pedirle a Don Guillo! Si quieres otro pedido escríbeme «nuevo» 🍗");
+ }
+}
+function monto(t){const m=t.match(/(\d[\d.]*)\s*(mil|k)?/);if(!m)return 0;let n=parseInt(m[1].replace(/\./g,""));if(m[2]||n<1000)n*=1000;return n}
+function siguiente(){
+ if(E.items.some(i=>i.id[0]==="?")){E.fase="tipo";return bot("¡Buena elección! ¿El pollo lo quieres asado o broaster? 🔥")}
+ const tienePorcion=E.items.some(i=>["pap","yuc","fri","ens","arr"].includes(i.id));
+ if(!tienePorcion&&!E.adicionHecha){E.fase="adicion";return bot(`Anotado:\n${listaItems()}\n\n¿Le sumo unas papitas a la francesa por ${pesos(11400)}? 🍟`)}
+ E.fase="nombre";return bot(`Anotado:\n${listaItems()}\n\n¿A nombre de quién lo mandamos?`);
+}
+function resumen(){
+ E.fase="confirmar"; const s=sub(), tot=s+DOMICILIO;
+ const pago=E.pago==="Efectivo"&&E.pagaCon?`Efectivo · paga con ${pesos(E.pagaCon)} (cambio ${pesos(E.pagaCon-tot)})`:E.pago;
+ E.pagoTxt=pago;
+ return bot(`Te confirmo, ${E.nombre.split(" ")[0]}:\n${listaItems()}\nDomicilio — ${pesos(DOMICILIO)}\nTOTAL: ${pesos(tot)}\n📍 ${E.direccion}\n💵 ${pago}\n\n¿Te lo confirmo?`);
+}
+function crear(){
+ E.fase="fin";
+ const items=E.items.map(i=>({id:i.id,nombre:PRODUCTOS[i.id][0],precio:PRODUCTOS[i.id][1],cantidad:i.cantidad}));
+ const s=sub();
+ const p={n:++seq,origen:"whatsapp",cliente:E.nombre,direccion:E.direccion,barrio:E.barrio,sede:E.sede.id,items,subtotal:s,domicilio:DOMICILIO,total:s+DOMICILIO,pago:E.pagoTxt,estado:"nuevo",t:Date.now(),nuevo:true};
+ bot(`¡Listo! Ya está en el fogón 🔥 Te llega en ${E.sede.min}–${E.sede.min+15} min. ¡Gracias por pedirle a Don Guillo!`);
+ setTimeout(()=>{pedidos.unshift(p);sys(`✔ Pedido #${p.n} enviado a la Central → sede ${E.sede.nombre}`);render();toast("Nuevo pedido de WhatsApp #"+p.n)},1300);
+}
+$("#f").onsubmit=e=>{e.preventDefault();const v=$("#txt").value.trim();if(!v)return;add(v,"out");$("#txt").value="";responder(v)};
+$("#btnReset").onclick=nuevoChat;
+$("#btnDemo").onclick=()=>{
+ nuevoChat();
+ const guion=["Buenas, ¿tienen domicilio?","Quiero un medio pollo y una cazuela de frijoles","asado","dale","Laura Gómez","Cra 76 #33-20 apto 302, Laureles, edificio blanco","efectivo","con 100 mil","sí"];
+ let d=300;guion.forEach(g=>{setTimeout(()=>{add(g,"out");responder(g)},d);d+=2600});
+};
+nuevoChat();render();
+
+// ---------- pedidos reales (cuando la Central se abre desde servidor.py) ----------
+if(window.PRODUCCION){
+ document.body.classList.add("prod");document.title="Central Don Guillo";
+ pedidos=[];
+}
+if(location.hostname==="127.0.0.1"||location.hostname==="localhost"){
+ async function traer(){
+  try{
+   const r=await fetch("/api/pedidos");
+   if(r.status===401){location.href="/entrar";return}
+   if(!r.ok)return;
+   const lista=await r.json(), enServidor=new Set();
+   for(const p of lista){
+    enServidor.add(p.n);
+    const local=pedidos.find(x=>x.n===p.n&&x.real);
+    if(p.estado==="entregado"){if(local)pedidos=pedidos.filter(x=>x!==local);continue}
+    if(local){local.estado=p.estado;local.via=p.via||local.via;continue}
+    pedidos.unshift(Object.assign({},p,{sede:p.sede||"",nuevo:true,real:true}));
+    toast("Nuevo pedido de WhatsApp #"+p.n);
+   }
+   render();
+  }catch(e){}
+ }
+ let alertasPrevias=0;
+ async function traerAlertas(){
+  try{
+   const r=await fetch("/api/alertas");if(!r.ok)return;
+   const as=await r.json(), caja=$("#alertas");
+   if(as.length>alertasPrevias)toast("⚠ Un cliente necesita a alguien del equipo");
+   alertasPrevias=as.length;
+   if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#alertas"))return; // no borrar lo que están escribiendo
+   caja.innerHTML=as.map(a=>`<div class="alerta">
+    <h3>⚠ ${esc(a.nombre||"Cliente")} ${a.telefono?"· +"+esc(a.telefono):""}</h3>
+    <div class="meta">${esc(a.motivo)}</div>
+    <div class="hilo">${a.chat.map(m=>`<div class="${m.role==="user"?"c":m.de==="equipo"?"e":"a"}">${esc(m.content)}</div>`).join("")}</div>
+    <form onsubmit="return responderAlerta(event,${a.id})"><input placeholder="Responderle al cliente por WhatsApp…" maxlength="2000">
+     <button class="b-rojo">Enviar</button><button type="button" class="b-claro" onclick="resolverAlerta(${a.id})">Resuelto · vuelve el agente</button></form>
+   </div>`).join("");
+  }catch(e){}
+ }
+ window.responderAlerta=async(ev,id)=>{
+  ev.preventDefault();const inp=ev.target.querySelector("input"),texto=inp.value.trim();if(!texto)return false;
+  const r=await fetch(`/api/alertas/${id}/responder`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({texto})});
+  const d=await r.json().catch(()=>({}));
+  if(r.ok){inp.value="";inp.blur();toast("Mensaje enviado al cliente")}else toast("⚠ "+(d.error||"No se pudo enviar"));
+  traerAlertas();return false;
+ };
+ window.resolverAlerta=async id=>{
+  await fetch(`/api/alertas/${id}/resolver`,{method:"POST"});document.activeElement?.blur();toast("El agente vuelve a atender ese chat");traerAlertas();
+ };
+ document.querySelector(".demo").textContent=window.PRODUCCION
+  ?"Central en vivo · pedidos de WhatsApp atendidos por el asistente de Don Guillo"
+  :"Conectada al agente local: los pedidos de WhatsApp · agente llegan de verdad. Rappi, DiDi y teléfono siguen siendo de ejemplo.";
+ traer();setInterval(traer,3000);traerAlertas();setInterval(traerAlertas,4000);
+}
+</script>
+</body>
+</html>
