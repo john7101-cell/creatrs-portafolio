@@ -8,7 +8,7 @@ Sitio web de **Creatrs**, agencia de diseño y desarrollo web para pymes en Colo
 
 | Página | Archivo | Para qué sirve |
 |---|---|---|
-| Portafolio | [`index.html`](index.html) | Servicios y precios, qué incluye cada web, proceso, proyectos, auditoría gratis, preguntas frecuentes y contacto |
+| Portafolio | [`index.html`](index.html) | Agencia completa sin precios: servicios (webs, agentes de IA, video, UGC, marca), demos de agentes, casos Smile Studio / Paola Velásquez / Expórtalo Fácil, UGC, webs, proceso, FAQ y contacto. Videos y capturas en `media/` |
 | Brief | [`brief.html`](brief.html) | Lista de lo que necesita el cliente (logo, textos, fotos, dominio, accesos, legal) y formulario que envía la solicitud por WhatsApp o correo |
 | Demo: restaurante | [`proyectos/restaurante/index.html`](proyectos/restaurante/index.html) | La Cazuela de Mila: menú del día, carta, reservas y horarios |
 | Demo: fábrica B2B | [`proyectos/fabrica/index.html`](proyectos/fabrica/index.html) | Telar Norte: líneas de producción, proceso y cotizador |

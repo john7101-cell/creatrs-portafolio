@@ -3,18 +3,249 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Creatrs · Páginas web que venden para pymes</title>
-<meta name="description" content="Creatrs diseña páginas web rápidas, adaptadas a celular y listas para Google y WhatsApp para pequeñas y medianas empresas en Colombia. Auditoría gratis de tu web actual.">
-<meta property="og:title" content="Creatrs · Páginas web que venden para pymes">
-<meta property="og:description" content="Webs rápidas, móviles y con WhatsApp para pymes en Colombia. Pide tu auditoría gratis.">
+<title>Creatrs · Webs, videos y agentes de IA para tu negocio</title>
+<meta name="description" content="Creatrs es una agencia creativa con IA en Medellín: páginas web, agentes que atienden WhatsApp y llamadas 24/7, videos para redes, UGC con IA, motion graphics 3D y marca. Mira nuestro trabajo.">
+<meta property="og:title" content="Creatrs · Webs, videos y agentes de IA">
+<meta property="og:description" content="Páginas web, agentes de IA que atienden 24/7, videos para redes y marca. Mira casos reales y prueba las demos.">
 <meta property="og:image" content="https://john7101-cell.github.io/creatrs-portafolio/assets/img/og-creatrs.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://john7101-cell.github.io/creatrs-portafolio/">
-<meta name="theme-color" content="#0e0f1a">
+<meta name="theme-color" content="#0b0c16">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/estilos.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b0c16; --ink-2:#151726; --ink-3:#20233a; --muted:#5d6075; --muted-d:#a3a6bd;
+  --line:#e6e6ef; --line-d:rgba(255,255,255,.1); --bg:#f6f6fa; --card:#fff;
+  --brand:#5b5bf7; --coral:#ff6b4a; --lime:#c6f432; --wa:#25d366;
+  --r:22px; --shadow:0 24px 50px -28px rgba(11,12,22,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,100% - 36px);margin-inline:auto}
+.sec{padding:104px 0}
+.dark{background:var(--ink);color:#fff}
+.dark .lead{color:var(--muted-d)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+.dark .eyebrow{color:var(--lime)}
+.eyebrow:before{content:"";width:22px;height:2px;background:currentColor}
+h1,h2,h3{line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,56px);margin:14px 0 16px}
+h2 em,h1 em{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter-spacing:-.01em}
+.lead{font-size:clamp(17px,1.6vw,19.5px);color:var(--muted);max-width:660px;text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:700;padding:15px 24px;border-radius:999px;border:2px solid transparent;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s;cursor:pointer;font-size:15px;font-family:inherit;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-lime{background:var(--lime);color:var(--ink)}
+.btn-brand{background:var(--brand);color:#fff;box-shadow:0 14px 28px -14px var(--brand)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-line{border-color:currentColor}
+.btn-sm{padding:10px 16px;font-size:14px}
+.btn svg{width:18px;height:18px}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:60;background:rgba(11,12,22,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-d);color:#fff}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:18px}
+.logo{font-weight:800;font-size:23px;letter-spacing:-.045em;display:flex;align-items:center;gap:9px}
+.logo i{width:28px;height:28px;border-radius:9px;background:conic-gradient(from 200deg,var(--brand),var(--coral),var(--lime),var(--brand))}
+.menu{display:flex;gap:26px;font-weight:600;font-size:14.5px;color:#d6d8e8}
+.menu a:hover{color:var(--lime)}
+.nav-cta{display:flex;gap:10px;align-items:center}
+.burger{display:none;background:none;border:0;color:#fff;cursor:pointer;width:40px;height:40px}
+.burger span{display:block;height:2px;background:currentColor;margin:6px 8px;border-radius:2px}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:72px 0 90px}
+.hero:before{content:"";position:absolute;inset:-30% -10% auto auto;width:720px;height:720px;background:radial-gradient(circle,rgba(91,91,247,.45),transparent 62%);pointer-events:none}
+.hero:after{content:"";position:absolute;left:-200px;bottom:-320px;width:640px;height:640px;background:radial-gradient(circle,rgba(198,244,50,.16),transparent 60%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(42px,6.2vw,80px);margin:18px 0 22px}
+.hero h1 em{color:var(--lime)}
+.hero .lead{color:#c3c6da}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.pill{font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line-d);background:rgba(255,255,255,.04);color:#e4e6f3}
+.phone{position:relative;justify-self:center;width:min(330px,100%);aspect-ratio:9/16.6;border-radius:40px;padding:10px;background:linear-gradient(160deg,#2b2e48,#0f1020);box-shadow:0 40px 90px -30px rgba(91,91,247,.55),inset 0 0 0 1px rgba(255,255,255,.12)}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:31px;background:#000}
+.phone .tag{position:absolute;left:-34px;bottom:70px;background:var(--lime);color:var(--ink);font-weight:800;font-size:13px;padding:10px 14px;border-radius:14px;box-shadow:var(--shadow);transform:rotate(-4deg)}
+.phone .tag2{position:absolute;right:-26px;top:64px;background:#fff;color:var(--ink);font-weight:700;font-size:13px;padding:10px 14px;border-radius:14px;box-shadow:var(--shadow);transform:rotate(3deg)}
+.phone .tag2 b{color:var(--wa)}
+.snd{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);background:rgba(11,12,22,.78);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:9px 16px;font:700 13.5px "Plus Jakarta Sans",sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+.snd.on{display:none}
+
+/* MARQUEE */
+.brands{border-block:1px solid var(--line-d);background:var(--ink-2);color:#cfd2e4;overflow:hidden}
+.brands .row{display:flex;gap:56px;padding:20px 0;width:max-content;animation:mq 36s linear infinite;font-weight:700;font-size:15px;letter-spacing:.02em}
+.brands span{display:flex;align-items:center;gap:56px;white-space:nowrap}
+.brands span:after{content:"✦";color:var(--lime)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* SERVICIOS */
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:46px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:32px;position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.svc:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.svc .ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:25px;margin-bottom:18px}
+.svc h3{font-size:25px;margin-bottom:6px}
+.svc > p{color:var(--muted);margin-bottom:18px}
+.svc ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:9px 18px}
+.svc li{font-size:14.5px;font-weight:600;padding-left:22px;position:relative;line-height:1.4}
+.svc li:before{content:"";position:absolute;left:0;top:6px;width:10px;height:10px;border-radius:3px;background:var(--c,var(--brand))}
+.svc .more{display:inline-flex;margin-top:22px;font-weight:700;font-size:14.5px;color:var(--c,var(--brand))}
+.svc.feat{grid-column:1/-1;background:var(--ink);color:#fff;border-color:var(--ink)}
+.svc.feat > p{color:var(--muted-d)}
+.svc.feat ul{grid-template-columns:repeat(3,1fr)}
+.svc.feat .badge{position:absolute;top:26px;right:26px;background:var(--lime);color:var(--ink);font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;letter-spacing:.04em}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.mode{border:1px dashed #c9cadb;border-radius:18px;padding:20px 22px}
+.mode b{display:block;font-size:16.5px;margin-bottom:4px}
+.mode span{color:var(--muted);font-size:14.5px}
+
+/* AGENTES */
+.agents{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start;margin-top:46px}
+.agent-list{display:grid;gap:14px}
+.agent{background:var(--ink-2);border:1px solid var(--line-d);border-radius:20px;padding:24px 24px 22px;transition:border-color .2s}
+.agent:hover{border-color:rgba(198,244,50,.45)}
+.agent .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.agent h3{font-size:20px;letter-spacing:-.02em}
+.agent .where{font-size:12px;font-weight:700;color:var(--lime);border:1px solid rgba(198,244,50,.35);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.agent p{color:var(--muted-d);font-size:15px}
+.agent .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.agent .acts .btn{padding:9px 15px;font-size:13.5px}
+.agent .acts .btn-line{color:#fff;border-color:rgba(255,255,255,.3)}
+.agent .note{font-size:12.5px;color:#7d81a0;margin-top:10px}
+.chat{position:sticky;top:96px;background:#0e1a14;border-radius:28px;padding:18px;border:1px solid rgba(37,211,102,.25);box-shadow:0 40px 80px -40px rgba(37,211,102,.35)}
+.chat .head{display:flex;align-items:center;gap:12px;padding:6px 6px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.chat .av{width:40px;height:40px;border-radius:50%;background:#f4c21c;display:grid;place-items:center;font-size:20px}
+.chat .head b{display:block;font-size:15px}
+.chat .head small{color:#7bd8a0;font-size:12.5px}
+.msgs{display:flex;flex-direction:column;gap:9px;padding:18px 4px 6px;font-size:14.5px}
+.m{max-width:84%;padding:9px 13px;border-radius:14px;line-height:1.45;opacity:0;transform:translateY(8px);animation:pop .4s forwards}
+.m.in{background:#1f2c26;align-self:flex-start;border-top-left-radius:4px}
+.m.out{background:#056046;align-self:flex-end;border-top-right-radius:4px}
+.m small{display:block;color:#9cc3b0;font-size:11px;text-align:right;margin-top:2px}
+.m:nth-child(1){animation-delay:.2s}.m:nth-child(2){animation-delay:1s}.m:nth-child(3){animation-delay:1.8s}.m:nth-child(4){animation-delay:2.6s}.m:nth-child(5){animation-delay:3.4s}.m:nth-child(6){animation-delay:4.2s}
+@keyframes pop{to{opacity:1;transform:none}}
+.m{animation-play-state:paused}.chat.on .m{animation-play-state:running}
+.chat .foot{margin-top:14px;font-size:12.5px;color:#7d9a8b;text-align:center}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.how div{border-top:2px solid var(--lime);padding-top:16px}
+.how b{display:block;font-size:16px;margin-bottom:4px}
+.how span{color:var(--muted-d);font-size:14.5px}
+
+/* CASOS */
+.case{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start;padding:56px 0;border-top:1px solid var(--line)}
+.case:first-of-type{border-top:0;padding-top:40px}
+.case .kind{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c,var(--brand))}
+.case h3{font-size:clamp(30px,3.4vw,42px);margin:10px 0 12px}
+.case > div > p{color:var(--muted)}
+.deliv{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 22px}
+.deliv span{font-size:13px;font-weight:700;padding:7px 12px;border-radius:10px;background:#ececf5}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links .btn{color:var(--ink)}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.reels.four{grid-template-columns:repeat(4,1fr)}
+.reel{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:9/16;box-shadow:var(--shadow)}
+.reel video{width:100%;height:100%;object-fit:cover}
+.reel .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 11px;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff;font-size:12.5px;font-weight:700;line-height:1.3;pointer-events:none;transition:opacity .2s}
+.reel.playing .cap{opacity:0}
+.reel .play{position:absolute;inset:0;display:grid;place-items:center;background:none;border:0;cursor:pointer}
+.reel .play i{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .2s}
+.reel .play:hover i{transform:scale(1.08)}
+.reel .play i:after{content:"";border-left:16px solid var(--ink);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.reel.playing .play{display:none}
+.shot{display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);margin-top:14px;transition:transform .25s}
+.shot:hover{transform:translateY(-3px)}
+.shot .bar{display:flex;gap:6px;padding:9px 12px;background:#f0f0f6;border-bottom:1px solid var(--line);align-items:center;font-size:12px;color:var(--muted);font-weight:600}
+.shot .bar i{width:9px;height:9px;border-radius:50%;background:#d4d5e2}
+
+/* UGC */
+.ugc-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.ugc-pts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:36px 0 34px}
+.ugc-pts div{background:var(--ink-2);border:1px solid var(--line-d);border-radius:18px;padding:20px}
+.ugc-pts b{display:block;margin-bottom:4px}
+.ugc-pts span{color:var(--muted-d);font-size:14.5px}
+
+/* WEBS */
+.webs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.web{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+.web:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.web .img{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:#eee}
+.web .img img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}
+.web:hover .img img{transform:scale(1.03)}
+.web .b{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.web .k{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.web h3{font-size:20px;letter-spacing:-.02em}
+.web p{color:var(--muted);font-size:14.5px;flex:1}
+.web .go{font-weight:700;font-size:14px;margin-top:6px}
+.web-note{margin-top:26px;color:var(--muted);font-size:14.5px}
+.web-inc{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.web-inc span{font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+
+/* PROCESO */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 22px;counter-increment:s}
+.step:before{content:"0" counter(s);font-weight:800;font-size:14px;color:var(--brand);display:block;margin-bottom:14px}
+.step h3{font-size:19px;margin-bottom:6px;letter-spacing:-.02em}
+.step p{color:var(--muted);font-size:14.5px}
+
+/* FAQ */
+.faq{max-width:860px;margin-top:36px}
+.faq details{border-bottom:1px solid var(--line);padding:20px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:17.5px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-size:24px;line-height:1;color:var(--brand);transition:transform .2s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq p{color:var(--muted);margin-top:10px;max-width:720px}
+
+/* CONTACTO */
+.cta-box{background:linear-gradient(135deg,var(--brand),#3a2fd0 55%,#1a1650);border-radius:32px;padding:clamp(34px,6vw,70px);color:#fff;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.cta-box:after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(198,244,50,.35),transparent 65%)}
+.cta-box h2{color:#fff}
+.cta-box p{color:#d9dbff;font-size:18px;max-width:560px}
+.ch{display:grid;gap:12px;position:relative;z-index:1}
+.ch a{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:15px 18px;border-radius:16px;font-weight:700;transition:background .2s}
+.ch a:hover{background:rgba(255,255,255,.18)}
+.ch a span{display:block;font-size:13px;font-weight:600;color:#cfd1ff}
+.ch .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex:none}
+footer{padding:34px 0 90px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:70;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(37,211,102,.7)}
+.wa-float svg{width:30px;height:30px}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.m{opacity:1;transform:none}}
+
+@media (max-width:980px){
+  .menu{display:none;position:absolute;top:70px;left:0;right:0;background:var(--ink);flex-direction:column;padding:18px 24px 24px;gap:16px;border-bottom:1px solid var(--line-d)}
+  .menu.open{display:flex}
+  .burger{display:block}
+  .nav-cta .btn-line{display:none}
+  .hero .wrap,.agents,.case,.cta-box{grid-template-columns:1fr}
+  .phone{margin-top:10px;width:min(300px,82%)}
+  .chat{position:relative;top:0}
+  .svc-grid{grid-template-columns:1fr}
+  .svc.feat ul{grid-template-columns:1fr 1fr}
+  .modes,.how,.ugc-pts{grid-template-columns:1fr 1fr}
+  .webs{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .reels.four{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:620px){
+  .sec{padding:76px 0}
+  .svc{padding:24px}
+  .svc ul,.svc.feat ul{grid-template-columns:1fr}
+  .svc.feat .badge{position:static;display:inline-block;margin-bottom:14px}
+  .modes,.how,.ugc-pts,.webs,.steps{grid-template-columns:1fr}
+  .reels{grid-template-columns:repeat(2,1fr)}
+  .nav-cta .btn-lime{padding:9px 14px;font-size:13.5px}
+  .phone .tag{left:-8px}.phone .tag2{right:-8px}
+}
+</style>
 </head>
 <body>
 
@@ -23,194 +254,351 @@
     <a href="#inicio" class="logo"><i></i>Creatrs</a>
     <nav class="menu" id="menu">
       <a href="#servicios">Servicios</a>
-      <a href="#incluye">Qué incluye</a>
-      <a href="#proceso">Proceso</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="brief.html">Brief</a>
+      <a href="#agentes">Agentes de IA</a>
+      <a href="#casos">Casos</a>
+      <a href="#ugc">UGC con IA</a>
+      <a href="#webs">Webs</a>
       <a href="#contacto">Contacto</a>
     </nav>
     <div class="nav-cta">
-      <a class="btn btn-ghost" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0kFvzAD7w7hZ1quDaq6RLnFlh2isO5N_es4UvsURa9mzJcWpGyBxwHueE-sUMAqdf3X6X9GEHW" target="_blank" rel="noopener">📅 Agendar asesoría</a>
-      <a class="btn btn-primary" href="#auditoria">Auditoría gratis</a>
+      <a class="btn btn-line btn-sm" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0kFvzAD7w7hZ1quDaq6RLnFlh2isO5N_es4UvsURa9mzJcWpGyBxwHueE-sUMAqdf3X6X9GEHW" target="_blank" rel="noopener">Agendar llamada</a>
+      <a class="btn btn-lime btn-sm" href="https://wa.me/573237962885?text=Hola%20Creatrs%2C%20vi%20su%20portafolio%20y%20quiero%20cotizar" target="_blank" rel="noopener">Cotizar</a>
       <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
 
 <main id="inicio">
+
 <!-- HERO -->
-<section class="hero">
+<section class="hero dark">
   <div class="wrap">
     <div>
-      <span class="eyebrow">Diseño y desarrollo web · Medellín, Colombia</span>
-      <h1 style="margin-top:16px">Páginas web que <em>traen clientes</em> a tu negocio</h1>
-      <p class="lead">Creamos webs rápidas, que se ven perfectas en el celular, aparecen en Google y llevan a tus clientes directo a WhatsApp. Pensadas para pymes que quieren vender más, no solo "tener página".</p>
-      <div class="hero-ctas">
-        <a class="btn btn-primary" href="#auditoria">Revisar mi web gratis</a>
-        <a class="btn btn-ghost" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0kFvzAD7w7hZ1quDaq6RLnFlh2isO5N_es4UvsURa9mzJcWpGyBxwHueE-sUMAqdf3X6X9GEHW" target="_blank" rel="noopener">📅 Agendar asesoría gratis</a>
-        <a class="btn btn-ghost" href="#proyectos">Ver proyectos</a>
+      <span class="eyebrow">Agencia creativa con IA · Medellín, Colombia</span>
+      <h1>Webs, videos y agentes de IA que <em>trabajan</em> por tu negocio</h1>
+      <p class="lead">Diseñamos tu página web, producimos el contenido que te hace visible y ponemos agentes de inteligencia artificial a atender a tus clientes por WhatsApp, en tu web y por teléfono, las 24 horas.</p>
+      <div class="ctas">
+        <a class="btn btn-lime" href="#casos">Ver casos reales</a>
+        <a class="btn btn-line" href="#agentes">Probar un agente</a>
       </div>
-      <div class="chips">
-        <span class="chip">⚡ Carga en menos de 2 s</span>
-        <span class="chip">📱 100 % celular</span>
-        <span class="chip">🔎 SEO básico</span>
-        <span class="chip">💬 WhatsApp integrado</span>
+      <div class="pills">
+        <span class="pill">🌐 Páginas web</span>
+        <span class="pill">🤖 Agentes de IA 24/7</span>
+        <span class="pill">🎬 Video para redes</span>
+        <span class="pill">✨ UGC con IA</span>
+        <span class="pill">🧊 Motion graphics 3D</span>
+        <span class="pill">🎨 Marca y contenido</span>
       </div>
     </div>
-    <div class="hero-card" aria-hidden="true">
-      <div class="mock m1"><div class="bar"><i></i><i></i><i></i></div><img src="assets/img/demo-fabrica.png" alt=""></div>
-      <div class="mock m2"><img src="assets/img/demo-restaurante-movil.png" alt=""></div>
-      <div class="badge"><b>+ ventas</b>desde el celular</div>
+    <div class="phone">
+      <video src="media/creatrs-pitch.mp4" poster="media/creatrs-pitch.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Video de presentación de Creatrs"></video>
+      <div class="tag2">💬 <b>Asistente</b> respondiendo…</div>
+      <button class="snd" type="button" aria-label="Activar sonido">🔊 Escuchar</button>
+      <div class="tag">Hecho por Creatrs</div>
     </div>
   </div>
 </section>
 
-<!-- PROBLEMA -->
-<section class="sec" style="padding-top:56px">
-  <div class="wrap">
-    <span class="eyebrow">La oportunidad</span>
-    <h2>Tus clientes te buscan en Google.<br>¿Te encuentran?</h2>
-    <p class="lead">Muchas pymes colombianas aún no tienen web, y muchas de las que la tienen la dejaron abandonada: lenta, sin versión móvil y sin forma de contactar.</p>
-    <div class="stats">
-      <div class="stat"><b>43 %</b><p>de las pymes en Colombia no tiene presencia en internet.</p></div>
-      <div class="stat"><b>12 %</b><p>de los micronegocios cuenta con página web propia.</p></div>
-      <div class="stat"><b>64 %</b><p>de las pymes ya invierte en canales digitales: la competencia se está moviendo.</p></div>
-    </div>
-    <p class="src">Fuentes: <a href="https://www.corresponsables.com/col/actualidad/endevor-revela-las-barreras-de-las-pymes-en-colombia/" target="_blank" rel="noopener">Endeavor, Perspectivas 2025</a> · DANE, Encuesta de Micronegocios · <a href="https://www.valoraanalitik.com/pymes-de-colombia-y-el-mundo-invierten-en-canales-digitales-para-sobrevivir/" target="_blank" rel="noopener">Valora Analitik</a>.</p>
+<div class="brands" aria-label="Clientes y proyectos">
+  <div class="row">
+    <span>Smile Studio · Medellín</span><span>Expórtalo Fácil</span><span>Paola Velásquez · Psicóloga</span><span>Pollos Don Guillo</span><span>Videos UGC con IA</span>
+    <span>Smile Studio · Medellín</span><span>Expórtalo Fácil</span><span>Paola Velásquez · Psicóloga</span><span>Pollos Don Guillo</span><span>Videos UGC con IA</span>
   </div>
-</section>
+</div>
 
 <!-- SERVICIOS -->
-<section class="sec" id="servicios" style="background:#fff;border-block:1px solid var(--line)">
+<section class="sec" id="servicios">
   <div class="wrap">
-    <span class="eyebrow">Servicios y precios</span>
-    <h2>Un plan para cada etapa de tu negocio</h2>
-    <p class="lead">Precios de referencia en pesos colombianos. Te enviamos una cotización exacta después de conocer tu proyecto.</p>
-    <div class="grid4">
-      <article class="plan">
-        <h3>Rescate web</h3>
-        <div class="price">desde $800.000<small>pago único</small></div>
-        <ul><li>Tu web actual, adaptada al celular</li><li>Velocidad y certificado SSL</li><li>SEO básico (títulos y descripciones)</li><li>Botón de WhatsApp y analítica</li></ul>
-        <a class="btn btn-ghost" href="brief.html?plan=rescate">Cotizar</a>
+    <span class="eyebrow">Todo lo que hacemos</span>
+    <h2>Un solo equipo para tu <em>presencia digital</em> completa</h2>
+    <p class="lead">Puedes tomar un servicio o combinarlos. La idea es simple: que te encuentren, que te entiendan y que nadie que te escriba se quede sin respuesta.</p>
+
+    <div class="svc-grid">
+      <article class="svc feat rv" style="--c:var(--lime)">
+        <span class="badge">LO MÁS NUEVO</span>
+        <div class="ic" style="background:rgba(198,244,50,.14)">🤖</div>
+        <h3>Agentes de inteligencia artificial</h3>
+        <p>Empleados digitales que atienden, venden y agendan por ti, con el tono de tu negocio. Se presentan como asistentes virtuales y te pasan la conversación cuando hace falta una persona.</p>
+        <ul>
+          <li>Agente de WhatsApp: pedidos, citas y preguntas</li>
+          <li>Recepcionista de voz que contesta llamadas</li>
+          <li>Asistente en tu página web</li>
+          <li>Llamadas salientes con voz clonada</li>
+          <li>Central que une WhatsApp, Rappi, DiDi y teléfono</li>
+          <li>Bilingüe español–inglés</li>
+          <li>Agente de prospección: busca y califica clientes</li>
+          <li>Resúmenes, avisos y paso a un humano</li>
+          <li>Entrenado con tus precios, horarios y servicios</li>
+        </ul>
+        <a class="more" href="#agentes">Ver y probar los agentes →</a>
       </article>
-      <article class="plan star">
-        <span class="tag">Más pedido</span>
-        <h3>Web para pyme</h3>
-        <div class="price">desde $2.000.000<small>pago único</small></div>
-        <ul><li>5 a 8 secciones con diseño a medida</li><li>Textos orientados a vender</li><li>Formulario + WhatsApp + mapa</li><li>Perfil de Google Business</li><li>1 mes de soporte incluido</li></ul>
-        <a class="btn btn-primary" href="brief.html?plan=web">Cotizar</a>
+
+      <article class="svc rv" style="--c:var(--brand)">
+        <div class="ic" style="background:#ecebff">🌐</div>
+        <h3>Páginas web</h3>
+        <p>Rápidas, pensadas para el celular y hechas para que te escriban.</p>
+        <ul>
+          <li>Landing pages</li>
+          <li>Web corporativa</li>
+          <li>Tienda y venta de ebooks</li>
+          <li>Catálogo y cotizador B2B</li>
+          <li>Rediseño de tu web actual</li>
+          <li>Webs bilingües (ES/EN)</li>
+          <li>SEO local y Google Business</li>
+          <li>Diagnóstico de velocidad</li>
+          <li>Hosting y mantenimiento</li>
+          <li>Analítica y píxel de Meta</li>
+        </ul>
+        <a class="more" href="#webs">Ver webs →</a>
       </article>
-      <article class="plan">
-        <h3>Tienda o catálogo B2B</h3>
-        <div class="price">desde $4.000.000<small>pago único</small></div>
-        <ul><li>Catálogo de productos o tienda</li><li>Pasarela de pago o cotizador</li><li>Gestión fácil de productos</li><li>Píxel de Meta y analítica</li></ul>
-        <a class="btn btn-ghost" href="brief.html?plan=tienda">Cotizar</a>
+
+      <article class="svc rv" style="--c:var(--coral)">
+        <div class="ic" style="background:#ffece7">🎬</div>
+        <h3>Video para redes y marca</h3>
+        <p>Reels, Shorts y TikToks verticales listos para publicar, con subtítulos y audio profesional.</p>
+        <ul>
+          <li>Edición de reels con tus clips</li>
+          <li>Subtítulos y gráficos animados</li>
+          <li>Videos UGC con IA (sin actores)</li>
+          <li>Motion graphics y animación 3D</li>
+          <li>Video de instalaciones y recorrido</li>
+          <li>Videos animados sin grabar</li>
+          <li>Limpieza de voz y ruido</li>
+          <li>Avatar y voz con IA</li>
+          <li>Versiones horizontal y vertical</li>
+          <li>Guion y gancho de los primeros 3 s</li>
+        </ul>
+        <a class="more" href="#casos">Ver videos →</a>
       </article>
-      <article class="plan">
-        <h3>Mantenimiento</h3>
-        <div class="price">desde $150.000<small>al mes</small></div>
-        <ul><li>Hosting y copias de seguridad</li><li>Cambios de textos e imágenes</li><li>Seguridad y actualizaciones</li><li>Informe mensual de visitas</li></ul>
-        <a class="btn btn-ghost" href="brief.html?plan=mantenimiento">Cotizar</a>
+
+      <article class="svc rv" style="--c:#e0a100;grid-column:1/-1">
+        <div class="ic" style="background:#fff5d6">🎨</div>
+        <h3>Marca, contenido y estrategia</h3>
+        <p>Lo que hay detrás de una marca que se ve profesional en todas partes.</p>
+        <ul style="grid-template-columns:repeat(3,1fr)">
+          <li>Manual de marca y logo</li>
+          <li>Paleta y tipografías</li>
+          <li>Parrilla de Instagram de 30 días</li>
+          <li>Edición de sesiones de fotos</li>
+          <li>Textos que venden (copy)</li>
+          <li>Diagnóstico de tu presencia digital</li>
+          <li>Plan de contenido y guiones</li>
+          <li>Análisis de competencia</li>
+          <li>Piezas para WhatsApp y anuncios</li>
+        </ul>
       </article>
     </div>
-    <p class="note">El dominio (.com o .co) y el hosting se pagan aparte y quedan a nombre de tu empresa: la web es 100 % tuya.</p>
+
+    <div class="modes rv">
+      <div class="mode"><b>Proyecto único</b><span>Una web, un video, un manual de marca. Pagas una vez y es tuyo.</span></div>
+      <div class="mode"><b>Plan mensual de contenido</b><span>Reels editados, parrilla y piezas cada mes, con fechas claras.</span></div>
+      <div class="mode"><b>Agente con mensualidad</b><span>Lo instalamos, lo entrenamos y lo mantenemos al día.</span></div>
+    </div>
   </div>
 </section>
 
-<!-- QUÉ INCLUYE -->
-<section class="sec dark" id="incluye">
+<!-- AGENTES -->
+<section class="sec dark" id="agentes">
   <div class="wrap">
-    <span class="eyebrow">Lo que lleva toda web Creatrs</span>
-    <h2>Lo necesario para que tu web venda</h2>
-    <p class="lead">No entregamos solo un diseño bonito. Cada proyecto incluye lo técnico que hace que te encuentren y te escriban.</p>
-    <div class="feats">
-      <div class="feat"><div class="ic">📱</div><h3>Diseño móvil primero</h3><p>Pensada para el celular, donde llega la mayoría de tus visitas.</p></div>
-      <div class="feat"><div class="ic">⚡</div><h3>Velocidad</h3><p>Imágenes optimizadas y código limpio para cargar en menos de 2 segundos.</p></div>
-      <div class="feat"><div class="ic">🔒</div><h3>HTTPS y seguridad</h3><p>Certificado SSL: sin el aviso de "No seguro" en el navegador.</p></div>
-      <div class="feat"><div class="ic">🔎</div><h3>SEO básico</h3><p>Títulos, descripciones y estructura para que Google entienda tu negocio.</p></div>
-      <div class="feat"><div class="ic">💬</div><h3>WhatsApp y formularios</h3><p>Tus clientes te escriben en un toque, desde cualquier página.</p></div>
-      <div class="feat"><div class="ic">📊</div><h3>Analítica</h3><p>Google Analytics y píxel de Meta para saber quién te visita.</p></div>
-      <div class="feat"><div class="ic">🗺️</div><h3>Google Business</h3><p>Tu negocio en Google Maps con horarios, fotos y reseñas.</p></div>
-      <div class="feat"><div class="ic">🖼️</div><h3>Vista previa en redes</h3><p>Imagen y descripción correctas al compartir tu web en WhatsApp o Instagram.</p></div>
+    <span class="eyebrow">Agentes de IA</span>
+    <h2>Tu negocio contesta <em>siempre</em>, aunque estés ocupado</h2>
+    <p class="lead">Cada mensaje sin respuesta es un cliente que le compra a otro. Estos son agentes que ya construimos. Algunos los puedes probar ahora mismo.</p>
+
+    <div class="agents">
+      <div class="agent-list">
+        <article class="agent rv">
+          <div class="top"><h3>Agente de pedidos por WhatsApp</h3><span class="where">WhatsApp</span></div>
+          <p>Para <b>Pollos Don Guillo</b> (5 sedes en Medellín y Sabaneta): toma el pedido completo con el tono de la casa y lo deja en una sola pantalla para la sede que corresponde, junto con los pedidos de Rappi, DiDi y teléfono.</p>
+          <div class="acts">
+            <a class="btn btn-lime" href="muestras/pollos-don-guillo/" target="_blank" rel="noopener">Probar la demo</a>
+            <a class="btn btn-line" href="muestras/pollos-don-guillo/central/" target="_blank" rel="noopener">Ver la central de pedidos</a>
+          </div>
+        </article>
+
+        <article class="agent rv">
+          <div class="top"><h3>Recepcionista de voz 24/7</h3><span class="where">Teléfono · ES/EN</span></div>
+          <p>"Ana" contesta llamadas, entiende lo que necesita el cliente, toma sus datos, le repite el teléfono para confirmar y le avisa al dueño. Habla inglés y español y cambia sola de idioma. Demo hecha para empresas de pintura en EE. UU.</p>
+          <div class="acts">
+            <a class="btn btn-lime" href="https://elevenlabs.io/app/talk-to?agent_id=agent_4401madsnp15fycv3jt8c8fwahkc" target="_blank" rel="noopener">🎙️ Hablar con Ana</a>
+          </div>
+          <p class="note">Se abre en ElevenLabs y pide permiso para usar el micrófono. Empresa ficticia, creada para la demo.</p>
+        </article>
+
+        <article class="agent rv">
+          <div class="top"><h3>Asistente en tu página web</h3><span class="where">Web</span></div>
+          <p>Un chat en tu web que responde con tus precios, horarios y servicios, agenda la cita y manda al cliente a WhatsApp con el resumen listo. Lo instalamos en consultorios, spas, veterinarias y talleres.</p>
+        </article>
+
+        <article class="agent rv">
+          <div class="top"><h3>Llamadas salientes con voz clonada</h3><span class="where">Teléfono</span></div>
+          <p>Un agente que llama a tu base de contactos con <b>tu propia voz</b>, explica la oferta, filtra a quién le interesa y deja agendada la cita con el asesor. Respeta horarios y filtros de contacto.</p>
+        </article>
+
+        <article class="agent rv">
+          <div class="top"><h3>Agente de prospección</h3><span class="where">Correo · Web</span></div>
+          <p>Busca empresas de tu sector, revisa su presencia en internet, encuentra el contacto publicado y prepara un mensaje personalizado para cada una. Tú decides a quién se le envía.</p>
+        </article>
+      </div>
+
+      <div class="chat rv" aria-label="Ejemplo de conversación con un agente de WhatsApp">
+        <div class="head"><div class="av">🍗</div><div><b>Pollos Don Guillo</b><small>Asistente de domicilios · en línea</small></div></div>
+        <div class="msgs">
+          <div class="m in">Hola, ¿me mandan medio pollo asado a Laureles?<small>8:42 p. m.</small></div>
+          <div class="m out">¡Con gusto, vecino! 🍗 Medio pollo asado. ¿Lo quieres con papa salada o a la francesa?<small>8:42 p. m.</small></div>
+          <div class="m in">A la francesa, y una gaseosa de litro<small>8:43 p. m.</small></div>
+          <div class="m out">Listo. ¿A qué dirección te lo llevamos y cómo vas a pagar?<small>8:43 p. m.</small></div>
+          <div class="m in">Cra 70 #44-10, en efectivo<small>8:44 p. m.</small></div>
+          <div class="m out">✅ Pedido enviado a la sede Laureles. Te confirmamos el total y la hora de llegada por aquí.<small>8:44 p. m.</small></div>
+        </div>
+        <p class="foot">Conversación de ejemplo, basada en la demo.</p>
+      </div>
+    </div>
+
+    <div class="how">
+      <div class="rv"><b>1 · Aprende tu negocio</b><span>Menú, precios, horarios, sedes y las preguntas que más te hacen.</span></div>
+      <div class="rv"><b>2 · Habla como tú</b><span>Definimos el tono, lo que nunca debe decir y cuándo pasarte la conversación.</span></div>
+      <div class="rv"><b>3 · Lo probamos contigo</b><span>Conversaciones de prueba con casos difíciles antes de encenderlo.</span></div>
+      <div class="rv"><b>4 · Lo mantenemos</b><span>Revisamos conversaciones y lo actualizamos cuando cambian tus precios.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASOS -->
+<section class="sec" id="casos">
+  <div class="wrap">
+    <span class="eyebrow">Casos reales</span>
+    <h2>Trabajo hecho para <em>negocios de verdad</em></h2>
+    <p class="lead">Dale play: todos estos videos los produjimos nosotros, desde el guion hasta la entrega.</p>
+
+    <!-- SMILE STUDIO -->
+    <div class="case" style="--c:#b8902e">
+      <div class="rv">
+        <span class="kind">Clínica odontológica · El Poblado, Medellín</span>
+        <h3>Smile Studio</h3>
+        <p>Construimos la presencia digital completa de una clínica dental: identidad de marca, sesión de fotos editada, página web bilingüe, contenido para Instagram y videos para mostrar la clínica antes de que el paciente llegue.</p>
+        <div class="deliv"><span>Manual de marca</span><span>Web ES/EN</span><span>Edición de fotos</span><span>Instagram 30 días</span><span>Video de instalaciones</span><span>Reels</span><span>Video del caso</span></div>
+        <div class="links"><a class="btn btn-line btn-sm" href="https://smilestudio-medellin.netlify.app/" target="_blank" rel="noopener">Ver la web de Smile Studio ↗</a></div>
+        <a class="shot" href="https://smilestudio-medellin.netlify.app/" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i>&nbsp; smilestudio-medellin.netlify.app</div><img src="media/smile-web.webp" alt="Página web de Smile Studio" loading="lazy"></a>
+      </div>
+      <div class="reels rv">
+        <div class="reel"><video src="media/smile-caso.mp4" poster="media/smile-caso.jpg" preload="none" playsinline></video><div class="cap">Video del caso: así trabajamos con la clínica</div></div>
+        <div class="reel"><video src="media/smile-reel.mp4" poster="media/smile-reel.jpg" preload="none" playsinline></video><div class="cap">Reel: conoce la clínica antes de tu cita</div></div>
+        <div class="reel"><video src="media/smile-instalaciones.mp4" poster="media/smile-instalaciones.jpg" preload="none" playsinline style="object-fit:cover"></video><div class="cap">Recorrido por las instalaciones</div></div>
+      </div>
+    </div>
+
+    <!-- PAOLA -->
+    <div class="case" style="--c:#d14f8f">
+      <div class="rv">
+        <span class="kind">Psicóloga y terapeuta · Marca personal</span>
+        <h3>Paola Velásquez</h3>
+        <p>Editamos sus videos grabados con el celular y los convertimos en reels con gancho, subtítulos sin errores, gráficos animados y voz limpia. También hicimos un video 100 % animado para presentar su programa y la tienda web donde vende sus ebooks.</p>
+        <div class="deliv"><span>Edición de reels</span><span>Subtítulos animados</span><span>Limpieza de voz</span><span>Video animado</span><span>Tienda de ebooks</span></div>
+        <div class="links"><a class="btn btn-line btn-sm" href="https://ebooks-paola-velasquez.netlify.app/" target="_blank" rel="noopener">Ver la tienda de ebooks ↗</a></div>
+        <a class="shot" href="https://ebooks-paola-velasquez.netlify.app/" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i>&nbsp; Tienda de ebooks de Paola Velásquez</div><img src="media/paola-web.webp" alt="Tienda de ebooks de Paola Velásquez" loading="lazy"></a>
+      </div>
+      <div class="reels rv">
+        <div class="reel"><video src="media/paola-metas.mp4" poster="media/paola-metas.jpg" preload="none" playsinline></video><div class="cap">Invitación al taller: «¿Muchas metas para 2027?»</div></div>
+        <div class="reel"><video src="media/paola-planes.mp4" poster="media/paola-planes.jpg" preload="none" playsinline></video><div class="cap">«¿Cumpliste tus planes?» con cierre animado en 3D</div></div>
+        <div class="reel"><video src="media/paola-taller.mp4" poster="media/paola-taller.jpg" preload="none" playsinline></video><div class="cap">«No hagas tu lista de metas»</div></div>
+        <div class="reel"><video src="media/paola-frase.mp4" poster="media/paola-frase.jpg" preload="none" playsinline></video><div class="cap">Frase del día con gráficos que ilustran cada idea</div></div>
+        <div class="reel"><video src="media/paola-consejo.mp4" poster="media/paola-consejo.jpg" preload="none" playsinline></video><div class="cap">Grabado en la calle: limpiamos el ruido de la voz</div></div>
+        <div class="reel"><video src="media/paola-animado.mp4" poster="media/paola-animado.jpg" preload="none" playsinline></video><div class="cap">Video 100 % animado del programa «Mujer de fortaleza»</div></div>
+      </div>
+    </div>
+
+    <!-- EXPORTALO -->
+    <div class="case" style="--c:#1f6fd1">
+      <div class="rv">
+        <span class="kind">Comercio exterior · Formación para exportar</span>
+        <h3>Expórtalo Fácil</h3>
+        <p>Reels con motion graphics y animación 3D para una consultora de comercio exterior: un globo que gira hasta Colombia y lanza rutas a otros países, contadores, calendarios y escenarios 3D. Su voz en off, nuestra animación encima.</p>
+        <div class="deliv"><span>Motion graphics</span><span>Animación 3D</span><span>Mapas animados</span><span>Versión vertical y horizontal</span><span>Subtítulos palabra a palabra</span></div>
+      </div>
+      <div class="reels rv">
+        <div class="reel"><video src="media/exporta-ferias.mp4" poster="media/exporta-ferias.jpg" preload="none" playsinline></video><div class="cap">Ferias empresariales: fotos del evento + mapa animado</div></div>
+        <div class="reel"><video src="media/exporta-3d.mp4" poster="media/exporta-3d.jpg" preload="none" playsinline></video><div class="cap">«¿Otro año sin exportar?» en 3D</div></div>
+        <div class="reel"><video src="media/exporta-wecomex.mp4" poster="media/exporta-wecomex.jpg" preload="none" playsinline></video><div class="cap">Wecomex: «Una conversación abre mercados»</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UGC -->
+<section class="sec dark" id="ugc">
+  <div class="wrap">
+    <div class="ugc-head">
+      <div>
+        <span class="eyebrow">Videos UGC con IA</span>
+        <h2>Videos tipo <em>creador</em>, sin contratar creadores</h2>
+        <p class="lead">El formato que más vende en TikTok y Reels: una persona que cuenta su experiencia con tu producto. Lo producimos con inteligencia artificial, sin grabaciones ni actores.</p>
+      </div>
+      <a class="btn btn-line" href="videos-ugc/" target="_blank" rel="noopener">Ver la página de UGC ↗</a>
+    </div>
+    <div class="ugc-pts">
+      <div class="rv"><b>Sin grabar nada</b><span>Escribimos el guion y generamos el video con IA.</span></div>
+      <div class="rv"><b>Varias versiones</b><span>Pruebas distintos ganchos y te quedas con el que más vende.</span></div>
+      <div class="rv"><b>Listo para anuncios</b><span>Vertical, con subtítulos y del largo que pide cada red.</span></div>
+    </div>
+    <div class="reels four rv">
+      <div class="reel"><video src="videos-ugc/videos/reel.mp4" poster="videos-ugc/img/reel.webp" preload="none" playsinline></video><div class="cap">Reel de muestra: un cliente cuenta su experiencia</div></div>
+      <div class="reel"><video src="videos-ugc/videos/champu.mp4" poster="videos-ugc/img/champu.webp" preload="none" playsinline></video><div class="cap">Concepto: champú</div></div>
+      <div class="reel"><video src="videos-ugc/videos/mantequilla.mp4" poster="videos-ugc/img/mantequilla.webp" preload="none" playsinline></video><div class="cap">Concepto: mantequilla</div></div>
+      <div class="reel"><video src="videos-ugc/videos/mascotas.mp4" poster="videos-ugc/img/mascotas.webp" preload="none" playsinline></video><div class="cap">Concepto: productos para mascotas</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WEBS -->
+<section class="sec" id="webs">
+  <div class="wrap">
+    <span class="eyebrow">Páginas web</span>
+    <h2>Webs que se ven bien y <em>llevan a WhatsApp</em></h2>
+    <p class="lead">Cada web tiene su propia identidad: colores sacados de tu marca y tus fotos, textos escritos para tu cliente y nada de plantillas genéricas.</p>
+    <div class="webs">
+      <a class="web rv" href="https://smilestudio-medellin.netlify.app/" target="_blank" rel="noopener">
+        <div class="img"><img src="media/smile-web.webp" alt="Web de Smile Studio" loading="lazy"></div>
+        <div class="b"><span class="k">Clínica dental · Cliente</span><h3>Smile Studio</h3><p>Web bilingüe para pacientes locales e internacionales, con agenda por WhatsApp.</p><span class="go">Ver en vivo ↗</span></div>
+      </a>
+      <a class="web rv" href="https://ebooks-paola-velasquez.netlify.app/" target="_blank" rel="noopener">
+        <div class="img"><img src="media/paola-web.webp" alt="Tienda de ebooks de Paola Velásquez" loading="lazy"></div>
+        <div class="b"><span class="k">Marca personal · Cliente</span><h3>Ebooks de Paola Velásquez</h3><p>Tienda para vender ebooks, con pago y entrega del libro por correo.</p><span class="go">Ver en vivo ↗</span></div>
+      </a>
+      <a class="web rv" href="muestras/pollos-don-guillo/" target="_blank" rel="noopener">
+        <div class="img"><img src="media/pollos-web.webp" alt="Demo del asistente de Pollos Don Guillo" loading="lazy"></div>
+        <div class="b"><span class="k">Restaurante · Demo de agente</span><h3>Pollos Don Guillo</h3><p>Página de la demo, con la guía para probar el asistente de domicilios paso a paso.</p><span class="go">Probar ↗</span></div>
+      </a>
+      <a class="web rv" href="proyectos/restaurante/index.html" target="_blank" rel="noopener">
+        <div class="img"><img src="assets/img/demo-restaurante.png" alt="Web conceptual de un restaurante" loading="lazy"></div>
+        <div class="b"><span class="k">Restaurante · Concepto</span><h3>La Cazuela de Mila</h3><p>Menú del día, carta, reservas por WhatsApp y ubicación.</p><span class="go">Ver demo →</span></div>
+      </a>
+      <a class="web rv" href="proyectos/fabrica/index.html" target="_blank" rel="noopener">
+        <div class="img"><img src="assets/img/demo-fabrica.png" alt="Web conceptual de una fábrica textil" loading="lazy"></div>
+        <div class="b"><span class="k">Fábrica B2B · Concepto</span><h3>Telar Norte</h3><p>Líneas de producción, capacidad y cotizador para marcas.</p><span class="go">Ver demo →</span></div>
+      </a>
+      <a class="web rv" href="proyectos/clinica/index.html" target="_blank" rel="noopener">
+        <div class="img"><img src="assets/img/demo-clinica.png" alt="Web conceptual de una clínica dental" loading="lazy"></div>
+        <div class="b"><span class="k">Salud · Concepto</span><h3>Clínica Dental Alba</h3><p>Tratamientos, agenda de citas y preguntas frecuentes.</p><span class="go">Ver demo →</span></div>
+      </a>
+    </div>
+    <p class="web-note">Además preparamos más de 100 maquetas personalizadas para consultorios, spas, veterinarias, fisioterapias y talleres. Si quieres, te hacemos una con tu marca antes de que decidas nada.</p>
+    <div class="web-inc">
+      <span>📱 Diseño para celular</span><span>⚡ Carga rápida</span><span>💬 WhatsApp integrado</span><span>🔎 SEO básico</span><span>🗺️ Google Maps</span><span>🔒 HTTPS</span><span>📊 Analítica</span><span>🌎 Español e inglés</span>
     </div>
   </div>
 </section>
 
 <!-- PROCESO -->
-<section class="sec" id="proceso">
+<section class="sec" style="padding-top:20px">
   <div class="wrap">
     <span class="eyebrow">Cómo trabajamos</span>
-    <h2>De la idea a tu web en 5 pasos</h2>
-    <p class="lead">Un proceso claro, con fechas y entregables. Siempre sabes en qué va tu proyecto.</p>
+    <h2>Primero lo ves. <em>Después decides.</em></h2>
+    <p class="lead">Antes de cobrarte, te mostramos una muestra con tu marca. Así sabes exactamente qué vas a recibir.</p>
     <div class="steps">
-      <div class="step"><h3>Diagnóstico</h3><p>Revisamos tu negocio, tu competencia y tu web actual.</p><small>Día 1</small></div>
-      <div class="step"><h3>Brief y contenido</h3><p>Reunimos logo, textos, fotos y datos con nuestra guía.</p><small>Días 2–4</small></div>
-      <div class="step"><h3>Diseño</h3><p>Te mostramos la propuesta visual y la ajustamos contigo.</p><small>Días 5–9</small></div>
-      <div class="step"><h3>Desarrollo</h3><p>Programamos, optimizamos y probamos en celular y computador.</p><small>Días 10–15</small></div>
-      <div class="step"><h3>Lanzamiento</h3><p>Publicamos, conectamos tu dominio y te enseñamos a usarla.</p><small>Día 15–20</small></div>
-    </div>
-    <p class="note">Tiempos de referencia para una "Web para pyme". Dependen de cuándo recibamos el contenido.</p>
-  </div>
-</section>
-
-<!-- PROYECTOS -->
-<section class="sec" id="proyectos" style="background:#fff;border-block:1px solid var(--line)">
-  <div class="wrap">
-    <span class="eyebrow">Proyectos</span>
-    <h2>Así trabajamos</h2>
-    <p class="lead">Tres webs de demostración que muestran nuestro estilo para distintos tipos de negocio. Ábrelas en tu celular.</p>
-    <div class="projects">
-      <a class="proj" href="proyectos/restaurante/index.html">
-        <div class="shot"><img src="assets/img/demo-restaurante.png" alt="Web de demostración de un restaurante" loading="lazy"></div>
-        <div class="pb"><span class="kind">Restaurante</span><h3>La Cazuela de Mila</h3><p>Menú del día, reservas por WhatsApp, horarios y ubicación. Pensada para pedidos desde el celular.</p><span class="go">Ver demo →</span></div>
-      </a>
-      <a class="proj" href="proyectos/fabrica/index.html">
-        <div class="shot"><img src="assets/img/demo-fabrica.png" alt="Web de demostración de una fábrica textil" loading="lazy"></div>
-        <div class="pb"><span class="kind">Fábrica B2B</span><h3>Telar Norte</h3><p>Catálogo de líneas de producción, cifras de capacidad y formulario de cotización para marcas.</p><span class="go">Ver demo →</span></div>
-      </a>
-      <a class="proj" href="proyectos/clinica/index.html">
-        <div class="shot"><img src="assets/img/demo-clinica.png" alt="Web de demostración de una clínica dental" loading="lazy"></div>
-        <div class="pb"><span class="kind">Salud</span><h3>Clínica Dental Alba</h3><p>Tratamientos, agenda de citas, preguntas frecuentes y confianza para pacientes nuevos.</p><span class="go">Ver demo →</span></div>
-      </a>
-    </div>
-    <p class="disclaimer">Proyectos conceptuales: los negocios son ficticios y fueron creados por Creatrs para mostrar nuestro trabajo.</p>
-  </div>
-</section>
-
-<!-- AUDITORÍA -->
-<section class="sec" id="auditoria">
-  <div class="wrap">
-    <div class="audit">
-      <div>
-        <span class="eyebrow" style="color:var(--lime)">Gratis y sin compromiso</span>
-        <h2>Te mostramos cómo podría verse tu web</h2>
-        <p>Envíanos tu página actual y en 48 horas te mandamos una lámina "antes y después" con tu propia marca y los 3 cambios que más clientes te traerían.</p>
-        <div class="hero-ctas" style="margin-top:26px">
-          <a class="btn btn-wa" href="https://wa.me/573237962885?text=Hola%20Creatrs%2C%20quiero%20la%20auditor%C3%ADa%20gratis%20de%20mi%20web%3A%20" target="_blank" rel="noopener">Pedir por WhatsApp</a>
-          <a class="btn btn-dark" href="mailto:agencia.creatrsplus@gmail.com?subject=Auditor%C3%ADa%20gratis%20de%20mi%20web">Pedir por correo</a>
-          <a class="btn btn-dark" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0kFvzAD7w7hZ1quDaq6RLnFlh2isO5N_es4UvsURa9mzJcWpGyBxwHueE-sUMAqdf3X6X9GEHW" target="_blank" rel="noopener">📅 Agendar videollamada</a>
-        </div>
-      </div>
-      <ul>
-        <li>Velocidad de carga</li>
-        <li>Cómo se ve en el celular</li>
-        <li>Qué ve Google de tu página</li>
-        <li>Contacto por WhatsApp</li>
-        <li>Medición de visitas</li>
-        <li>Maqueta con tu marca</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- TECNOLOGÍA -->
-<section class="sec" style="padding-top:24px">
-  <div class="wrap">
-    <span class="eyebrow">Tecnología</span>
-    <h2>Herramientas modernas, sin ataduras</h2>
-    <p class="lead">Elegimos la tecnología según tu proyecto: desde una web estática ultrarrápida hasta una tienda completa.</p>
-    <div class="tech">
-      <span>HTML · CSS · JavaScript</span><span>React · Next.js</span><span>WordPress</span><span>Shopify · WooCommerce</span><span>Vercel · Netlify</span><span>Google Analytics 4</span><span>Google Search Console</span><span>Píxel de Meta</span><span>Google Business Profile</span><span>Wompi · Mercado Pago</span>
+      <div class="step rv"><h3>Diagnóstico</h3><p>Revisamos tu negocio, tus redes, tu web y a tu competencia.</p></div>
+      <div class="step rv"><h3>Muestra con tu marca</h3><p>Te enseñamos la web, el video o el agente funcionando con tus datos.</p></div>
+      <div class="step rv"><h3>Producción</h3><p>Ajustamos contigo y revisamos cada entrega antes de enviarla.</p></div>
+      <div class="step rv"><h3>Entrega y soporte</h3><p>Todo queda a tu nombre y te acompañamos después del lanzamiento.</p></div>
     </div>
   </div>
 </section>
@@ -221,12 +609,13 @@
     <span class="eyebrow">Preguntas frecuentes</span>
     <h2>Lo que nos preguntan antes de empezar</h2>
     <div class="faq">
-      <details><summary>¿Cuánto tiempo tarda una página web?</summary><p>Una web para pyme tarda entre 2 y 3 semanas desde que recibimos el contenido. Un rescate web, de 3 a 5 días.</p></details>
-      <details><summary>¿La web queda a mi nombre?</summary><p>Sí. El dominio, el hosting y los accesos quedan a nombre de tu empresa. Si algún día quieres cambiar de proveedor, te la llevas.</p></details>
-      <details><summary>¿Qué necesito tener listo?</summary><p>Logo, datos de contacto, fotos de tus productos o servicios y una idea de lo que vendes. En nuestra <a href="brief.html" style="color:var(--brand);font-weight:700">guía del brief</a> está la lista completa; si te falta algo, te ayudamos con textos e imágenes.</p></details>
-      <details><summary>¿Cómo se paga?</summary><p>50 % para iniciar y 50 % al publicar. Aceptamos transferencia, Nequi y Daviplata.</p></details>
-      <details><summary>¿Puedo hacer cambios después?</summary><p>Sí. Incluimos un mes de soporte, y luego puedes tomar el plan de mantenimiento o pedir cambios puntuales.</p></details>
-      <details><summary>¿Trabajan fuera de Medellín?</summary><p>Sí, trabajamos con negocios de toda Colombia de forma remota, por videollamada y WhatsApp.</p></details>
+      <details><summary>¿Cuánto cuesta?</summary><p>Depende de lo que necesites: no cuesta lo mismo un reel que una web con agente. Te enviamos una cotización exacta después de una llamada corta o de ver tu negocio, y antes de pagar ves una muestra con tu marca.</p></details>
+      <details><summary>¿El agente de IA le dice al cliente que es un robot?</summary><p>Sí. Se presenta como asistente virtual de tu negocio. Responde con tu información, no inventa precios y, cuando el caso lo pide, te pasa la conversación a ti o a tu equipo.</p></details>
+      <details><summary>¿Qué pasa si el agente no sabe una respuesta?</summary><p>Toma los datos del cliente, le dice que alguien del equipo lo contacta y te avisa con un resumen. Después revisamos esas conversaciones y le enseñamos lo que le faltaba.</p></details>
+      <details><summary>¿Tengo que grabarme para tener videos?</summary><p>No necesariamente. Podemos editar los clips que grabas con tu celular, hacer videos 100 % animados o producir videos UGC con inteligencia artificial sin que nadie grabe nada.</p></details>
+      <details><summary>¿Cuánto tarda?</summary><p>Un reel editado se entrega en pocos días. Una web tarda de 2 a 3 semanas desde que tenemos tu contenido. Un agente depende de cuántas cosas debe saber hacer, y siempre incluye pruebas antes de encenderlo. Te damos la fecha exacta en la cotización.</p></details>
+      <details><summary>¿La web y las cuentas quedan a mi nombre?</summary><p>Sí. El dominio, el hosting y los accesos son de tu empresa. Si algún día quieres cambiar de proveedor, te los llevas.</p></details>
+      <details><summary>¿Trabajan fuera de Medellín?</summary><p>Sí. Trabajamos de forma remota con negocios de toda Colombia, Panamá y Estados Unidos, por videollamada y WhatsApp.</p></details>
     </div>
   </div>
 </section>
@@ -234,22 +623,16 @@
 <!-- CONTACTO -->
 <section class="sec" id="contacto">
   <div class="wrap">
-    <span class="eyebrow">Contacto</span>
-    <h2>Hablemos de tu web</h2>
-    <p class="lead">Escríbenos y te respondemos el mismo día hábil.</p>
-    <div class="contact">
-      <div class="cbox">
-        <h3>Canales directos</h3>
-        <a class="row" href="https://wa.me/573237962885?text=Hola%20Creatrs%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web" target="_blank" rel="noopener"><span class="ic-round" style="background:#25d366">💬</span><div>WhatsApp<span>+57 323 796 2885</span></div></a>
-        <a class="row" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0kFvzAD7w7hZ1quDaq6RLnFlh2isO5N_es4UvsURa9mzJcWpGyBxwHueE-sUMAqdf3X6X9GEHW" target="_blank" rel="noopener"><span class="ic-round" style="background:var(--lime)">📅</span><div>Asesoría 1 a 1 por videollamada<span>30 min gratis · elige día y hora</span></div></a>
-        <a class="row" href="mailto:agencia.creatrsplus@gmail.com"><span class="ic-round" style="background:var(--brand)">✉️</span><div>Correo<span>agencia.creatrsplus@gmail.com</span></div></a>
-        <div class="row" style="display:flex;gap:14px;align-items:center;padding:14px;border-radius:14px;background:var(--bg);font-weight:700"><span class="ic-round" style="background:var(--coral)">📍</span><div>Medellín, Colombia<span style="display:block;font-size:13px;color:var(--muted);font-weight:600">Atención remota en todo el país</span></div></div>
+    <div class="cta-box">
+      <div style="position:relative;z-index:1">
+        <span class="eyebrow" style="color:var(--lime)">Hablemos</span>
+        <h2>¿Qué quieres que tu negocio haga <em>solo</em>?</h2>
+        <p>Cuéntanos qué vendes y dónde están tus clientes. Te respondemos el mismo día hábil con una idea concreta.</p>
       </div>
-      <div class="cbox">
-        <h3>¿Listo para empezar?</h3>
-        <p style="color:var(--muted)">Completa el brief en 5 minutos: nos cuenta lo que necesitas y te enviamos una cotización exacta.</p>
-        <a class="btn btn-primary" href="brief.html">Completar el brief</a>
-        <a class="btn btn-ghost" href="#auditoria">Prefiero la auditoría gratis</a>
+      <div class="ch">
+        <a href="https://wa.me/573237962885?text=Hola%20Creatrs%2C%20vi%20su%20portafolio%20y%20quiero%20cotizar" target="_blank" rel="noopener"><span class="ico" style="background:var(--wa)">💬</span><div>WhatsApp<span>+57 323 796 2885</span></div></a>
+        <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0kFvzAD7w7hZ1quDaq6RLnFlh2isO5N_es4UvsURa9mzJcWpGyBxwHueE-sUMAqdf3X6X9GEHW" target="_blank" rel="noopener"><span class="ico" style="background:var(--lime)">📅</span><div>Videollamada de 30 min<span>Gratis · elige día y hora</span></div></a>
+        <a href="mailto:agencia.creatrsplus@gmail.com"><span class="ico" style="background:var(--coral)">✉️</span><div>Correo<span>agencia.creatrsplus@gmail.com</span></div></a>
       </div>
     </div>
   </div>
@@ -258,13 +641,34 @@
 
 <footer>
   <div class="wrap">
-    <a href="#inicio" class="logo" style="font-size:20px"><i style="width:24px;height:24px"></i>Creatrs</a>
+    <a href="#inicio" class="logo" style="font-size:20px;color:var(--ink)"><i style="width:24px;height:24px"></i>Creatrs</a>
     <span>© <span id="y">2026</span> Creatrs · John Fredy Agudelo · Medellín, Colombia</span>
   </div>
 </footer>
 
 <a class="wa-float" href="https://wa.me/573237962885?text=Hola%20Creatrs%2C%20vi%20su%20portafolio" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
 
-<script src="assets/js/main.js"></script>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+// Menú móvil
+const b=document.querySelector('.burger'),mn=document.getElementById('menu');
+b.addEventListener('click',()=>{const o=mn.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mn.classList.remove('open');b.setAttribute('aria-expanded',false)}));
+// Reels: botón de play, un solo video sonando a la vez
+const reels=[...document.querySelectorAll('.reel')];
+reels.forEach(r=>{
+  const v=r.querySelector('video');
+  const p=document.createElement('button');p.className='play';p.setAttribute('aria-label','Reproducir video');p.innerHTML='<i></i>';r.appendChild(p);
+  p.addEventListener('click',()=>{v.controls=true;v.play()});
+  v.addEventListener('play',()=>{r.classList.add('playing');reels.forEach(o=>{const ov=o.querySelector('video');if(ov!==v&&!ov.paused)ov.pause()});const h=document.querySelector('.phone video');if(h)h.muted=true});
+  v.addEventListener('ended',()=>{r.classList.remove('playing');v.controls=false});
+});
+// Sonido del video principal
+const hv=document.querySelector('.phone video'),sb=document.querySelector('.snd');
+sb.addEventListener('click',()=>{hv.muted=false;hv.currentTime=0;hv.loop=false;hv.controls=true;hv.play();sb.classList.add('on');reels.forEach(o=>o.querySelector('video').pause())});
+// Aparición al hacer scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
 </body>
 </html>
